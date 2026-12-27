@@ -78,13 +78,15 @@ document.getElementById('playGame').onclick=()=>{document.getElementById('startS
 document.getElementById('menuPlay').onclick=()=>{if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();closeMenu()};
 document.getElementById('renamePlayer').onclick=()=>{let n=prompt('Yeni oyuncu adın:',playerName);if(n&&n.trim()){playerName=n.trim().slice(0,18);localStorage.setItem('abg_name',playerName);renderMenu()}};
 document.getElementById('musicToggle').onclick=()=>{musicOn=!musicOn;localStorage.setItem('abg_music',musicOn?'on':'off');if(musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();startMusic()}else stopMusic();renderMenu()};
-document.getElementById('keyInfo').onclick=()=>alert('Anahtar sayın: '+keys+'\nBölümde anahtar düğmesine basarak bir engeli anında zayıflatabilirsin. Anahtarlar görevlerle kazanılır.');
+document.getElementById('keyInfo').onclick=()=>alert('Anahtar sayın: '+keys+'
+Bölümde anahtar düğmesine basarak bir engeli anında zayıflatabilirsin. Anahtarlar görevlerle kazanılır.');
 document.getElementById('useKey').onclick=()=>{if(keys<=0){alert('Anahtarın kalmadı! Günlük görevleri tamamla.');return}if(blocks.length){blocks.sort((a,b)=>a.hp-b.hp);let k=blocks.shift();burst(k.x,k.y,'#ffe36b');keys--;localStorage.setItem('abg_keys',keys);let d=dailyData();d.usedKey++;localStorage.setItem('abg_daily',JSON.stringify(d));document.getElementById('keysHud').textContent=keys;document.getElementById('keyCount').textContent=keys}else alert('Kullanılacak engel kalmadı!')};
 document.getElementById('backMenu').onclick=openMenu;
 document.getElementById('eagleStart').onclick=()=>{eagleMode=true;selectedLevel=level;closeMenu();alert('Kartal görevi başladı! Üç domuzu da vur. Başarırsan kartal madalyası kazanırsın.')};
 document.getElementById('menuReset').onclick=()=>{level=selectedLevel;reset(false)};
 document.getElementById('next').onclick=()=>{if(won){wins++;localStorage.setItem('abg_wins',wins);unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false}keys=Math.min(9,keys+1);localStorage.setItem('abg_keys',keys);selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false)}else reset(false)};
-\ndocument.getElementById('restart').onclick=()=>reset(false);addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')reset(false)});
+
+document.getElementById('restart').onclick=()=>reset(false);addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')reset(false)});
 function loop(t){update(t-last||16);last=t;draw();requestAnimationFrame(loop)}resize();requestAnimationFrame(loop);
 })();
 </script></body></html>
