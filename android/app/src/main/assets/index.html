@@ -313,8 +313,8 @@ function openFeature(which){
   body.innerHTML='<div class="featureStats">🗝️ '+keys+' anahtar　 🪶 '+feathers+' tüy　 🐦 '+unlockedBirds.length+'/12 kuş</div><div class="collectionGrid">'+cards+'</div>';
   body.querySelectorAll('[data-bird]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.bird);if(!isBirdUnlocked(i)){const c=birdKeyCost(i);if(keys<c){alert('Bu kuş için '+c+' anahtar gerekiyor.');return;}keys-=c;unlockedBirds.push(i);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();}selectedBird=i;renderFlock();openFeature('collection');});
  }else if(which==='arena'){
-  title.textContent='⚔️ ARENA — APK ↔ WINDOWS';
-  body.innerHTML='<div class="featureGrid"><section class="featurePanel"><h3>🏟️ Aynı cihazda düello</h3><p>İki oyuncu aynı kuleyi sırayla oynasın. Daha yüksek puanı alan kazanır.</p><div class="featureForm"><label>Oyuncu 1<input id="arenaName1" maxlength="18" value="'+safeGameText(playerName)+'"></label><label>Oyuncu 2<input id="arenaName2" maxlength="18" value="Rakip"></label></div><button class="featureAction" id="startLocalArena">DÜELLOYU BAŞLAT</button></section><section class="featurePanel"><h3>📨 Android–Windows kodlu kapışma</h3><p>Bir cihazda düello kodu oluştur, diğer cihaza gönder. Rakip kodunu buraya yapıştırıp aynı bölümü oyna.</p><textarea id="arenaCodeInput" placeholder="Rakibinin düello kodunu buraya yapıştır"></textarea><button class="featureAction" id="startCodeArena">KODLA KAPIŞ</button><p class="featureNote">Sunucusuz çalışır; kod mesajla paylaşılır. Canlı çevrim içi eşleşme değildir.</p></section></div>';
+  title.textContent='⚔️ ARENA — APK ↔ APK';
+  body.innerHTML='<div class="featureGrid"><section class="featurePanel"><h3>🏟️ Aynı cihazda düello</h3><p>İki oyuncu aynı kuleyi sırayla oynasın. Daha yüksek puanı alan kazanır.</p><div class="featureForm"><label>Oyuncu 1<input id="arenaName1" maxlength="18" value="'+safeGameText(playerName)+'"></label><label>Oyuncu 2<input id="arenaName2" maxlength="18" value="Rakip"></label></div><button class="featureAction" id="startLocalArena">DÜELLOYU BAŞLAT</button></section><section class="featurePanel"><h3>📨 Android–Android kodlu kapışma</h3><p>Bir cihazda düello kodu oluştur, ikinci telefona gönder. Rakip kodunu buraya yapıştırıp aynı bölümü oyna.</p><textarea id="arenaCodeInput" placeholder="Rakibinin düello kodunu buraya yapıştır"></textarea><button class="featureAction" id="startCodeArena">KODLA KAPIŞ</button><p class="featureNote">Sunucusuz çalışır; kod mesajla paylaşılır. Canlı çevrim içi eşleşme değildir.</p></section></div>';
   document.getElementById('startLocalArena').onclick=()=>startArena(document.getElementById('arenaName1').value.trim()||playerName,document.getElementById('arenaName2').value.trim()||'Rakip',null);
   document.getElementById('startCodeArena').onclick=()=>{try{const data=readArenaCode(document.getElementById('arenaCodeInput').value);startArena(playerName,data.name||'Rakip',data);}catch(_){alert('Kod okunamadı. Tam kodu yeniden yapıştır.');}};
  }else if(which==='spells'){
@@ -444,6 +444,58 @@ update=function(dt){
   else p.vy=0;
  });
 };
+
+
+/* Android gameplay update: reliable tap-to-activate powers and new game modes */
+let abgMode2='saga',abgStage2=0,abgPearls2=Number(localStorage.getItem('abg_pearls')||0),abgTower2=0,abgTowerLoot2=0;
+let abgHats2=JSON.parse(localStorage.getItem('abg_owned_hats')||'[]');
+const abgHatList2=[['👑','Kral'],['🏴‍☠️','Korsan'],['🧙','Büyücü'],['🪖','Şövalye'],['🎩','Silindir'],['🦅','Kartal'],['🌟','Yıldız'],['🧢','Pilot']];
+function abgSave2(){localStorage.setItem('abg_pearls',String(abgPearls2));localStorage.setItem('abg_owned_hats',JSON.stringify(abgHats2));}
+const abgOpenFeature2=openFeature;
+openFeature=function(which){
+ const modal=document.getElementById('featureModal'),title=document.getElementById('featureTitle'),body=document.getElementById('featureBody');
+ if(which==='hatshop'){
+  modal.style.display='flex';title.textContent='🎩 ŞAPKA MAĞAZASI';
+  body.innerHTML='<div class="featureStats">🖤 Siyah inci: '+abgPearls2+'　🎩 '+abgHats2.length+'/'+abgHatList2.length+' şapka</div><div class="collectionGrid">'+abgHatList2.map((x,i)=>'<div class="collectionItem"><div class="collectionOrb">'+x[0]+'</div><strong>'+x[1]+'</strong><small>Görünüm koleksiyonu</small><button data-hat2="'+i+'">'+(abgHats2.includes(x[1])?'KAZANILDI':'AÇ · '+(15+i*5)+' 🖤')+'</button></div>').join('')+'</div>';
+  body.querySelectorAll('[data-hat2]').forEach(b=>b.onclick=()=>{let x=abgHatList2[+b.dataset.hat2],cost=15+(+b.dataset.hat2)*5;if(abgHats2.includes(x[1]))return;if(abgPearls2<cost){alert('Yeterli siyah inci yok. Bölüm ve görevlerden kazan.');return;}abgPearls2-=cost;abgHats2.push(x[1]);abgSave2();openFeature('hatshop');});return;
+ }
+ if(which==='tower'){
+  modal.style.display='flex';title.textContent='🏰 ŞANS KULESİ';
+  body.innerHTML='<div class="featureStats">Kat '+(abgTower2+1)+'/10　💎 '+abgTowerLoot2+' inci</div><p>Üç kapalı karttan birini seç. Domuz kartı ödüllerini çalar. İstediğin an çıkabilirsin.</p><div class="featureGrid">'+[0,1,2].map(i=>'<button class="towerCard" data-pick2="'+i+'">❔<br>KART '+(i+1)+'</button>').join('')+'</div><button class="featureAction" id="towerTake2">ÖDÜLÜ AL VE ÇIK</button>';
+  body.querySelectorAll('[data-pick2]').forEach(b=>b.onclick=()=>{if(Math.random()<.14+abgTower2*.018){abgTowerLoot2=0;abgTower2=0;alert('Domuz kartı! Bu turdaki kule ödüllerin gitti.');}else{abgTower2++;abgTowerLoot2+=5+abgTower2*2;}openFeature('tower');});
+  document.getElementById('towerTake2').onclick=()=>{abgPearls2+=abgTowerLoot2;abgSave2();abgTower2=0;abgTowerLoot2=0;alert('Ödüller kasana eklendi!');modal.style.display='none';};return;
+ }
+ if(which==='dailyChallenge'||which==='eagleCamp'){
+  modal.style.display='flex';title.textContent=which==='dailyChallenge'?'📅 GÜNLÜK MEYDAN OKUMA':'🦅 KARTAL EĞİTİM KAMPI';
+  const daily=which==='dailyChallenge',done=daily&&localStorage.getItem('abg_daily3')===todayKey();
+  body.innerHTML='<div class="featureStats">'+(daily?'Üç aşama · Her gün yenilenir':'Üç aşama · Kartal puanı kazan')+'</div><section class="featurePanel"><h3>'+(daily?'Günlük mücadele':'Kartalın sınavı')+'</h3><p>'+(daily?'Üç kuleyi arka arkaya tamamla. Ödül: 35 inci, 45 tüy ve 2 anahtar.':'Üç zor kuleyi tamamla. Performansına göre kartal puanı ve özel para kazan.')+'</p><button class="featureAction" id="startMode2">'+(done?'BUGÜN TAMAMLANDI':'BAŞLA')+'</button></section>';
+  document.getElementById('startMode2').onclick=()=>{if(done)return;abgMode2=daily?'daily':'eagle';abgStage2=0;selectedLevel=Math.max(1,unlockedLevel);level=selectedLevel;stage=1;score=0;modal.style.display='none';closeMenu();};return;
+ }
+ if(which==='arena'){
+  modal.style.display='flex';title.textContent='⚔️ ARENA · APK ↔ APK';
+  body.innerHTML='<section class="featurePanel"><h3>İki Android cihazında kapış</h3><p>Birinci telefonda düello başlat, sonuç kodunu paylaş. İkinci telefonda kodu girerek rakibin skoruna karşı oyna.</p><button class="featureAction" id="arenaLocal2">AYNI CİHAZDA DÜELLO</button><textarea id="arenaCode2" placeholder="Diğer APK oyuncusunun düello kodu"></textarea><button class="featureAction" id="arenaImport2">RAKİP KODUNU GİR</button><p class="featureNote">Kodla skor karşılaştırma; canlı gerçek zamanlı eşleşme değildir.</p></section>';
+  document.getElementById('arenaLocal2').onclick=()=>startArena(playerName,'Rakip',null);
+  document.getElementById('arenaImport2').onclick=()=>{try{const d=readArenaCode(document.getElementById('arenaCode2').value);startArena(playerName,d.name||'Rakip',d);}catch(_){alert('Düello kodu geçersiz.');}};return;
+ }
+ abgOpenFeature2(which);
+};
+document.getElementById('quickActions').innerHTML='<button data-feature="collection">🐦 KUŞLAR</button><button data-feature="hatshop">🎩 ŞAPKALAR</button><button data-feature="tower">🏰 KULE</button><button data-feature="dailyChallenge">📅 GÜNLÜK</button><button data-feature="eagleCamp">🦅 KARTAL</button><button data-feature="arena">⚔️ ARENA</button><button data-feature="extras">🎁 GÖREVLER</button>';
+document.getElementById('quickActions').querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>openFeature(b.dataset.feature));
+document.getElementById('birdSkill').onclick=()=>{if(!useBirdPower()){const b=birds.find(x=>x.live&&x.ready);alert(b?'Önce kuşu sapanla fırlat. Uçarken bu düğmeye dokun!':'Kullanılabilir kuş kalmadı.');}};
+const abgNext2=document.getElementById('next').onclick;
+document.getElementById('next').onclick=function(){
+ if((abgMode2==='daily'||abgMode2==='eagle')&&won){
+  abgStage2++;
+  if(abgStage2<3){score=0;stage=1;reset(false);showPanel((abgMode2==='daily'?'GÜNLÜK AŞAMA ':'KARTAL SINAVI ')+(abgStage2+1)+'/3','Güzel atış! Sonraki kuleye geç.','DEVAM');return;}
+  if(abgMode2==='daily'){localStorage.setItem('abg_daily3',todayKey());abgPearls2+=35;abgSave2();feathers+=45;keys+=2;spellCount+=2;localStorage.setItem('abg_feathers',String(feathers));localStorage.setItem('abg_keys',String(keys));localStorage.setItem('abg_spells',String(spellCount));showPanel('GÜNLÜK MEYDAN TAMAMLANDI!','35 inci, 45 tüy, 2 anahtar ve 2 büyü kazandın!','ÖDÜLLERİ AL');}
+  else{let pts=Number(localStorage.getItem('abg_eagle_pts2')||0)+Math.max(10,Math.floor(score/100));localStorage.setItem('abg_eagle_pts2',String(pts));showPanel('KARTAL KAMPI TAMAMLANDI!','Toplam kartal puanın: '+pts,'TAMAM');}
+  abgMode2='saga';return;
+ }
+ if((abgMode2==='daily'||abgMode2==='eagle')&&lost){abgMode2='saga';openMenu();return;}
+ return abgNext2&&abgNext2.call(this);
+};
+const abgMenu2=renderMenu;
+renderMenu=function(){abgMenu2();const d=document.getElementById('dailyTasks');if(d)d.innerHTML+='<p>🖤 Siyah inci: '+abgPearls2+'</p><p>🎩 Şapkalar: '+abgHats2.length+'/8</p>';};
 
 function loop(t){update(t-last||16);last=t;draw();requestAnimationFrame(loop)}resize();requestAnimationFrame(loop);
 })();
