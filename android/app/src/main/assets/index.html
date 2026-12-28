@@ -98,7 +98,7 @@ function renderMenu(){renderFlock();
  document.getElementById('eagleStatus').textContent=localStorage.getItem('abg_eagle')==='yes'?'🏅 Kartal madalyası kazanıldı!':'Özel görev: 3 hedefi vur.';
 }
 function openMenu(){menu.style.display='block';document.getElementById('gameHudExtras').style.display='none';document.getElementById('hud').style.display='none';renderMenu()}
-function closeMenu(){menu.style.display='none';document.getElementById('gameHudExtras').style.display='flex';document.getElementById('hud').style.display='flex';level=selectedLevel;reset(false);let d=dailyData();d.plays++;localStorage.setItem('abg_daily',JSON.stringify(d));startMusic()}
+function closeMenu(){menu.style.display='none';document.getElementById('gameHudExtras').style.display='flex';document.getElementById('hud').style.display='flex';level=selectedLevel;reset(false);startMusic()}
 function startMusic(){if(!musicOn||!audioCtx)return;if(musicTimer)return;let notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23],i=0;musicTimer=setInterval(()=>{if(!musicOn||!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.28);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.3)},340)}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 document.getElementById('birdPrev').onclick=()=>{selectedBird=(selectedBird+2)%3;renderFlock()};
