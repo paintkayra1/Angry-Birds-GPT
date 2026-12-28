@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#20a5ef"/><stop offset=".56" stop-color="#b6efff"/><stop offset="1" stop-color="#e9f6d9"/></linearGradient>
+ <linearGradient id="island" x2="0" y2="1"><stop stop-color="#9bdf68"/><stop offset=".16" stop-color="#48a54c"/><stop offset=".5" stop-color="#aa7650"/><stop offset="1" stop-color="#674536"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#4ce0f0"/><stop offset="1" stop-color="#1687bd"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fffbd1" stop-opacity=".8"/><stop offset="1" stop-color="#fffbd1" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#sky)"/>
+<circle cx="1490" cy="160" r="240" fill="url(#sun)"/><circle cx="1490" cy="160" r="58" fill="#fff4b2"/>
+<g fill="#fff" opacity=".72">
+ <path d="M120 200q25-60 94-38 55-58 116 0 76-8 77 51H90q-8-8 30-13z"/>
+ <path d="M690 130q25-53 82-24 48-49 95 0 70 4 70 45H670z"/>
+ <path d="M1330 310q24-55 83-32 46-47 91-1 70-4 79 54h-276z"/>
+</g>
+<!-- distant floating cliffs -->
+<g opacity=".72">
+ <path d="M250 400q110-93 235-5l22 30q-160 35-280 0z" fill="#75cd65"/><path d="M260 420q120 30 237 0l-44 120-68 38-73-29z" fill="#916b54"/>
+ <path d="M830 315q100-87 208-5l32 33q-134 42-270 1z" fill="#79cf68"/><path d="M846 344q120 30 222 0l-55 126-65 28-66-32z" fill="#9a7253"/>
+ <path d="M1480 430q120-92 240-5l30 32q-152 39-300 0z" fill="#82d36b"/><path d="M1495 460q130 26 250 0l-62 142-65 35-74-38z" fill="#967052"/>
+</g>
+<!-- far mountains -->
+<path d="M0 695l180-165 150 110 175-210 185 260 180-190 180 170 175-200 200 210 160-175 135 190v200H0z" fill="#78b4c6" opacity=".5"/>
+<!-- tree to frame the slingshot side -->
+<g fill="#145f41">
+ <path d="M0 0h140q-80 66-50 155-60-18-90 33z"/><path d="M0 110q90-50 190-7 47 33 10 95-90-40-200 13z"/>
+ <path d="M0 240q95-82 190-32 56 30 17 89-102-28-207 35z"/>
+</g>
+<g fill="none" stroke="#563e2b" stroke-width="22" stroke-linecap="round"><path d="M20 0q95 100 150 230"/><path d="M80 70q-25 62-72 82"/><path d="M127 145q64-35 120-15"/></g>
+<g fill="#247a4a"><circle cx="35" cy="88" r="75"/><circle cx="120" cy="55" r="95"/><circle cx="210" cy="152" r="78"/><circle cx="55" cy="218" r="80"/></g>
+<g fill="#4ba64d"><circle cx="80" cy="70" r="48"/><circle cx="170" cy="100" r="50"/><circle cx="35" cy="190" r="44"/></g>
+<!-- main ground island with grassy lip -->
+<path d="M0 850q170-90 310-40 165-105 340-30 175-90 340-20 180-110 345-25 185-90 350-20 110-35 235 5v360H0z" fill="url(#island)"/>
+<path d="M0 835q165-90 312-40 171-106 340-30 178-91 339-18 178-112 350-28 181-92 351-20 114-32 228 8" fill="none" stroke="#a0ed62" stroke-width="42" stroke-linecap="round"/>
+<!-- distant waterfall on right -->
+<path d="M1580 610q70-18 125 8l-12 250q-52 75-89 0z" fill="url(#sea)" opacity=".95"/>
+<path d="M1600 620q10 105 6 210m42-198q15 100 6 190m34-185q14 80 3 170" fill="none" stroke="#f3ffff" stroke-width="10" opacity=".75"/>
+<path d="M1570 858q83 32 143 0l-31 95q-46 45-85 0z" fill="#e9ffff" opacity=".7"/>
+<!-- flower patches and ferns -->
+<g fill="#fff4ce"><circle cx="160" cy="832" r="8"/><circle cx="180" cy="820" r="7"/><circle cx="198" cy="834" r="8"/><circle cx="570" cy="842" r="7"/><circle cx="590" cy="828" r="7"/><circle cx="610" cy="842" r="8"/><circle cx="1260" cy="842" r="7"/><circle cx="1280" cy="827" r="7"/><circle cx="1300" cy="842" r="8"/></g>
+<g fill="#ef82a8"><circle cx="180" cy="829" r="5"/><circle cx="590" cy="836" r="5"/><circle cx="1280" cy="835" r="5"/></g>
+<g stroke="#2d8b48" stroke-width="10" fill="none" stroke-linecap="round"><path d="M300 880q-42-75-82-56m82 56q33-80 77-64m-77 64q-20-53-48-60"/><path d="M1360 878q-40-70-75-52m75 52q38-80 82-60m-82 60q-14-46-44-58"/></g>
+<!-- foreground stones and grassy tufts -->
+<g fill="#43816c" stroke="#295c50" stroke-width="7"><path d="M35 1030l45-65 80 11 41 58z"/><path d="M615 1040l53-74 80 18 28 58z"/><path d="M1210 1040l53-72 79 14 42 58z"/><path d="M1730 1040l48-62 80 17 37 52z"/></g>
+<path d="M0 1060q250-25 520 0t520 0 450 0 430 0v20H0z" fill="#256c40"/>
+</svg>
