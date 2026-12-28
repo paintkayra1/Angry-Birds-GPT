@@ -25,9 +25,11 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
-          if (!match) throw new Error('Game script missing');
-          try { new Function(match[1]); console.log('Game JavaScript syntax: OK'); }
+          const start = html.indexOf('<script>');
+          const end = html.indexOf('</script>', start + 8);
+          if (start < 0 || end < 0) throw new Error('Game script missing');
+          const script = html.slice(start + 8, end);
+          try { new Function(script); console.log('Game JavaScript syntax: OK'); }
           catch (error) { console.error(error.stack); process.exit(1); }
           NODE
           cmp -s index.html android/app/src/main/assets/index.html || (echo "Android game asset differs from web game"; exit 1)
