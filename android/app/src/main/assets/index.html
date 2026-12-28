@@ -152,6 +152,48 @@
 @media(max-width:520px){.spellGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.spellGrid .featurePanel{padding:9px}.spellGrid .featurePanel h3{font-size:14px}.spellGrid .featurePanel p{font-size:12px}#gameHudExtras{gap:5px}#gameHudExtras button{padding:9px 10px;min-height:42px}}
 @media(orientation:landscape) and (max-height:500px){#gameHudExtras{justify-content:flex-end;top:48px;bottom:auto;left:auto;right:6px;width:160px;flex-direction:column;align-items:stretch}#gameHudExtras button{min-height:36px}#hud{padding:6px}}
 
+
+/* Expanded adventure hub: responsive, scrollable and animated */
+#mainMenu{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:
+ radial-gradient(ellipse at 12% 12%,#fff8c855 0 4%,transparent 20%),
+ radial-gradient(ellipse at 85% 8%,#fff9d955 0 3%,transparent 18%),
+ linear-gradient(180deg,#62c6ed 0%,#3a9acb 38%,#236b93 72%,#173b61 100%);padding-bottom:32px}
+#mainMenu:before{content:"";position:fixed;left:-5vw;right:-5vw;bottom:-2px;height:26vh;z-index:0;pointer-events:none;background:
+ radial-gradient(ellipse at 15% 100%,#7ac65c 0 34%,transparent 35%),
+ radial-gradient(ellipse at 58% 110%,#4fa84c 0 39%,transparent 40%),
+ radial-gradient(ellipse at 92% 105%,#78bf54 0 35%,transparent 36%);opacity:.9}
+#mainMenu:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#fff9 1px,transparent 1px);background-size:43px 43px;opacity:.13}
+.menuTop{max-width:1180px;margin-bottom:8px}
+.menuName{max-width:1180px;box-shadow:0 5px 0 #102d4d66,0 10px 25px #0b2c4966}
+.menuGrid{max-width:1180px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#flockCard{grid-column:span 2;min-height:205px}
+.menuCard{position:relative;overflow:hidden;box-shadow:0 6px 0 #8d633c,0 12px 20px #08264055}
+.menuCard:after{content:"";position:absolute;right:-22px;top:-28px;width:100px;height:100px;border-radius:50%;background:#fff5;pointer-events:none}
+.menuFooter{max-width:1180px}
+#quickActions{position:relative;z-index:2;max-width:1180px;margin:14px auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#quickActions button{min-height:72px;border:2px solid #fff9;border-radius:18px;background:linear-gradient(155deg,#fff4be,#f4ae36);color:#55320f;font-weight:1000;font-size:clamp(11px,1.4vw,15px);text-shadow:0 1px #fff9;box-shadow:0 5px 0 #a66b25,0 10px 18px #092a4666;transition:transform .16s,filter .16s}
+#quickActions button:active{transform:translateY(4px);filter:brightness(.96);box-shadow:0 1px 0 #a66b25}
+#mainMenu>.menuSmall{display:block;position:relative;z-index:2;text-align:center;margin:10px auto}
+.featureDialog{max-height:90dvh;overflow:auto}
+.featurePanel{background:linear-gradient(145deg,#fff8e5,#f4d49b);border:2px solid #fff;box-shadow:0 5px 0 #a97843}
+.featureAction{border:2px solid #fff9!important;border-radius:14px!important;background:linear-gradient(#ffe98b,#f6ae35)!important;color:#56350f!important;font-weight:1000!important;box-shadow:0 4px #a76d24!important}
+.hubHero{padding:16px;border-radius:20px;background:linear-gradient(120deg,#174d78,#297ea6 55%,#63b7ca);color:white;box-shadow:inset 0 1px #ffffff55;margin-bottom:12px}
+.hubHero h3{margin:0 0 5px;font-size:20px}.hubHero p{margin:0;opacity:.9}
+.hubStats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.hubStat{background:#143b5b;color:#fff4c5;border:1px solid #fff6;padding:8px 12px;border-radius:13px;font-weight:900}
+.hubGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hubTile{padding:13px;border-radius:17px;background:linear-gradient(145deg,#fff9e9,#f0d39b);color:#573a20;border:2px solid #fff;box-shadow:0 4px #ad814e}
+.hubTile h3{margin:0 0 6px}.hubTile p{margin:4px 0;font-size:13px}
+.towerFloor{display:flex;align-items:center;justify-content:space-between;padding:10px;margin:7px 0;border-radius:12px;background:linear-gradient(90deg,#e8f4ff,#fff0c9);border:1px solid #d6bd8e}
+@media(max-width:760px){.menuGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#flockCard{grid-column:1/-1}#quickActions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#quickActions button{min-height:58px}}
+@media(max-width:420px){.menuGrid{grid-template-columns:1fr}.menuTop{gap:6px}.menuTop button{font-size:11px;padding:8px}.menuLogo{font-size:22px}.hubGrid{grid-template-columns:1fr}}
+
+
+.levelBtn.boss{background:linear-gradient(#ffd1a2,#e87543);box-shadow:0 4px #9d452c;color:#542315}
+.levelBtn.boss.current{outline:3px solid #ffe9aa}
+#quickActions button:nth-child(3n+1){background:linear-gradient(155deg,#fff4b4,#ffc44a)}
+#quickActions button:nth-child(3n+2){background:linear-gradient(155deg,#e9f8ff,#82c9ef)}
+#quickActions button:nth-child(3n){background:linear-gradient(155deg,#ffe5da,#ef987a)}
+
 </style></head><body><canvas id="game"></canvas>
 <div id="mainMenu">
  <div class="menuTop"><button id="renamePlayer">✏️ İsim değiştir</button><div class="menuLogo">🐦 ANGRY BIRDS GPT</div><button id="musicToggle">♫ Müzik: Açık</button></div>
@@ -164,7 +206,7 @@
   <section class="menuCard"><h3>🗝️ Anahtarlar ve güçler</h3><p>Her bölümde sınırlı anahtar kullan. Anahtar; bir engeli zayıflatır.</p><button id="keyInfo">Anahtarları göster</button></section>
  </div>
  <div class="menuFooter"><button id="menuPlay">▶ BÖLÜME BAŞLA</button><button id="menuReset">↻ Bölümü sıfırla</button></div>
- <div id="quickActions"><button data-feature="collection">🐦 KUŞ KOLEKSİYONU</button><button data-feature="arena">⚔️ ARENA / DÜELLO</button><button data-feature="spells">✨ BÜYÜLER & ŞAPKALAR</button><button data-feature="extras">🎁 GÖREVLER</button></div>
+ <div id="quickActions"><button data-feature="collection">🐦 SÜRÜ</button><button data-feature="hatshop">🎩 ŞAPKA MAĞAZASI</button><button data-feature="tower">🏰 ŞANS KULESİ</button><button data-feature="hatchling">🐣 YAVRU KUŞ</button><button data-feature="eagle">🦅 KARTAL KAMPI</button><button data-feature="daily">📅 GÜNLÜK</button><button data-feature="arena">⚔️ ARENA</button><button data-feature="clan">🛡️ KLAN</button><button data-feature="pass">🎟️ HAZİNE BİLETİ</button><button data-feature="spells">✨ BÜYÜLER</button></div>
  <div class="menuSmall">İlerleme bu cihazda saklanır. İnternet gerekmez.</div>
 </div>
 <div id="gameHudExtras"><button id="useKey">🗝️ Anahtar (<span id="keysHud">3</span>)</button><button id="birdSkill">⚡ KUŞ YETENEĞİ</button><button id="castSpell">✨ BÜYÜ (<span id="spellCountHud">3</span>)</button><button id="backMenu">☰ Menü</button></div>
@@ -307,13 +349,31 @@ function renderMenu(){renderFlock();
  document.getElementById('playerName').textContent=playerName;document.getElementById('menuScore').textContent=score;document.getElementById('keyCount').textContent=keys;document.getElementById('keysHud').textContent=keys;
  document.getElementById('musicToggle').textContent='♫ Müzik: '+(musicOn?'Açık':'Kapalı');
  const map=document.getElementById('levelMap');map.innerHTML='';
- for(let i=1;i<=20;i++){let b=document.createElement('button');b.className='levelBtn '+(i>unlockedLevel?'locked':'')+(i===selectedLevel?' current':'');b.textContent=i>unlockedLevel?'🔒':i+' '+(i<=unlockedLevel?'★':'');b.disabled=i>unlockedLevel;b.onclick=()=>{selectedLevel=i;level=i;stage=1;renderMenu()};map.appendChild(b)}
+ for(let i=1;i<=60;i++){let boss=i%5===0,b=document.createElement('button');b.className='levelBtn '+(boss?'boss ':'')+(i>unlockedLevel?'locked ':'')+(i===selectedLevel?'current':'');b.textContent=i>unlockedLevel?'🔒':(boss?'👑 ':'')+i+(i<=unlockedLevel?' ★':'');b.disabled=i>unlockedLevel;b.title=boss?'Patron domuz bölümü':'Bölüm '+i;b.onclick=()=>{selectedLevel=i;level=i;stage=1;renderMenu()};map.appendChild(b)}
  let d=dailyData();document.getElementById('dailyTasks').innerHTML='<p>🎯 3 atış yap: '+Math.min(d.plays,3)+'/3</p><p>🏆 1 bölüm kazan: '+Math.min(d.wins,1)+'/1</p><p>🗝️ Anahtar kullan: '+Math.min(d.usedKey,1)+'/1</p>';
  document.getElementById('eagleStatus').textContent=localStorage.getItem('abg_eagle')==='yes'?'🏅 Kartal madalyası kazanıldı!':'Özel görev: 3 hedefi vur.';
 }
 function openMenu(){menu.style.display='block';document.getElementById('gameHudExtras').style.display='none';document.getElementById('hud').style.display='none';renderMenu()}
 function closeMenu(){menu.style.display='none';document.getElementById('gameHudExtras').style.display='flex';document.getElementById('hud').style.display='flex';level=selectedLevel;stage=1;reset(false);startMusic()}
-function startMusic(){if(!musicOn||!audioCtx)return;if(musicTimer)return;let notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23],i=0;musicTimer=setInterval(()=>{if(!musicOn||!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.28);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.3)},340)}
+function startMusic(){
+ if(!musicOn||!audioCtx||musicTimer)return;
+ // Original playful, piano-like arpeggio; no copied game soundtrack.
+ const progression=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
+ let step=0;
+ musicTimer=setInterval(()=>{
+  if(!musicOn||!audioCtx)return;
+  const now=audioCtx.currentTime,chord=progression[Math.floor(step/8)%progression.length],note=chord[step%4]*(step%8===7?2:1);
+  const play=(freq,vol,dur,delay=0)=>{
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+   o.type='triangle';o.frequency.setValueAtTime(freq,now+delay);filter.type='lowpass';filter.frequency.value=2600;
+   g.gain.setValueAtTime(.0001,now+delay);g.gain.exponentialRampToValueAtTime(vol,now+delay+.012);g.gain.exponentialRampToValueAtTime(.0001,now+delay+dur);
+   o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start(now+delay);o.stop(now+delay+dur+.03);
+  };
+  play(note,.032,.42);play(note*2,.009,.2,.025);
+  if(step%4===0){play(chord[0]/2,.012,.62);play(chord[2],.008,.35,.045);}
+  step++;
+ },285);
+}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 document.getElementById('birdPrev').onclick=()=>{selectedBird=(selectedBird+2)%3;renderFlock()};
 document.getElementById('birdNext').onclick=()=>{selectedBird=(selectedBird+1)%3;renderFlock()};
@@ -327,7 +387,7 @@ document.getElementById('useKey').onclick=()=>{if(keys<=0){alert('Anahtarın kal
 document.getElementById('backMenu').onclick=openMenu;
 document.getElementById('eagleStart').onclick=()=>{eagleMode=true;selectedLevel=level;closeMenu()};
 document.getElementById('menuReset').onclick=()=>{level=selectedLevel;closeMenu()};
-document.getElementById('next').onclick=()=>{if(won&&stage<3){stage++;reset(false);return}if(won){stage=1;wins++;localStorage.setItem('abg_wins',wins);unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false}keys=Math.min(9,keys+1);localStorage.setItem('abg_keys',keys);selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false);openMenu()}else{reset(false);openMenu()}};
+document.getElementById('next').onclick=()=>{if(won&&stage<3){stage++;reset(false);return}if(won){stage=1;wins++;localStorage.setItem('abg_wins',wins);let pass=JSON.parse(localStorage.getItem('abg_pass')||'{"points":0,"claimed":[]}');pass.points=Math.min(100,pass.points+10);localStorage.setItem('abg_pass',JSON.stringify(pass));unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false}keys=Math.min(9,keys+1);localStorage.setItem('abg_keys',keys);selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false);openMenu()}else{reset(false);openMenu()}};
 
 document.getElementById('restart').onclick=()=>reset(false);addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')reset(false)});
 
@@ -426,6 +486,40 @@ function openFeature(which){
   const cards=birdDefs.map((d,i)=>'<div class="collectionItem"><div class="collectionOrb" style="background:radial-gradient(circle at 30% 25%,#fff,'+d.color+')">'+(isBirdUnlocked(i)?'🐦':'🔒')+'</div><strong>'+safeGameText(d.name)+'</strong><small>'+safeGameText(d.ability)+'</small><button data-bird="'+i+'">'+(isBirdUnlocked(i)?(selectedBird===i?'SEÇİLİ':'KUŞU SEÇ'):'AÇ · '+birdKeyCost(i)+' 🗝️')+'</button></div>').join('');
   body.innerHTML='<div class="featureStats">🗝️ '+keys+' anahtar　 🪶 '+feathers+' tüy　 🐦 '+unlockedBirds.length+'/12 kuş</div><div class="collectionGrid">'+cards+'</div>';
   body.querySelectorAll('[data-bird]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.bird);if(!isBirdUnlocked(i)){const c=birdKeyCost(i);if(keys<c){alert('Bu kuş için '+c+' anahtar gerekiyor.');return;}keys-=c;unlockedBirds.push(i);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();}selectedBird=i;renderFlock();openFeature('collection');});
+
+ }else if(which==='hatshop'){
+  title.textContent='🎩 ŞAPKA MAĞAZASI';
+  let pearls=Number(localStorage.getItem('abg_pearls')||80);
+  const hats=['👑 Kraliyet tacı','🎩 Usta silindir','🪖 Cesur miğfer','🌟 Yıldız başlığı','🧢 Sokak şapkası','🦋 Kelebek tacı','🎓 Bilgin kepi','🪶 Tüy başlığı'];
+  body.innerHTML='<div class="hubHero"><h3>Her kuşa ayrı bir tarz!</h3><p>Şapka topla, koleksiyonunu tamamla ve sürünün gücünü yükselt.</p></div><div class="hubStats"><span class="hubStat">🖤 '+pearls+' kara inci</span><span class="hubStat">🎩 '+hatInventory.length+' şapka</span><span class="hubStat">🏹 Sapan seviyesi '+(1+Math.floor(hatInventory.length/4))+'</span></div><div class="hubGrid">'+hats.map((n,i)=>'<div class="hubTile"><h3>'+n+'</h3><p>'+(hatInventory.includes(n)?'Koleksiyonunda':'Yeni koleksiyon parçası')+'</p><button class="featureAction" data-hat="'+i+'">'+(hatInventory.includes(n)?'SAHİPSİN':'SATIN AL · '+(20+i*5)+' 🖤')+'</button></div>').join('')+'</div>';
+  body.querySelectorAll('[data-hat]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.hat),n=hats[i],cost=20+i*5,p=Number(localStorage.getItem('abg_pearls')||80);if(hatInventory.includes(n))return;if(p<cost){alert('Daha fazla kara inci gerekiyor.');return;}p-=cost;hatInventory.push(n);localStorage.setItem('abg_pearls',p);saveGameMeta2();openFeature('hatshop');});
+ }else if(which==='tower'){
+  title.textContent='🏰 ŞANS KULESİ';
+  let floor=Number(localStorage.getItem('abg_tower_floor')||0),loot=Number(localStorage.getItem('abg_tower_loot')||0),risk=false;
+  body.innerHTML='<div class="hubHero"><h3>Şansını dene, ödülünü büyüt!</h3><p>Her katta ödül kartı seç. Domuz kartına dikkat et; istediğin katta ganimetini alıp çıkabilirsin.</p></div><div class="hubStats"><span class="hubStat">🏰 Kat '+floor+'</span><span class="hubStat">🎁 Biriken ödül '+loot+'</span></div><div class="towerFloor"><b>⬆️ Sonraki kat</b><span>🪶 Tüy / 🗝️ Anahtar / 🖤 İnci</span></div><div class="hubGrid"><button class="featureAction" id="towerClimb">KART SEÇ · KAT ÇIK</button><button class="featureAction" id="towerLeave">ÖDÜLÜ AL VE ÇIK</button></div><p class="featureNote">Bu sürümde kule tek oyunculu yerel mini oyundur; gerçek reklam veya çevrim içi ödül içermez.</p>';
+  document.getElementById('towerClimb').onclick=()=>{if(Math.random()<.18&&floor>1){floor=0;loot=0;localStorage.setItem('abg_tower_floor','0');localStorage.setItem('abg_tower_loot','0');alert('Domuz kartı çıktı! Biriken ödül kayboldu.');}else{floor++;loot+=10+floor*2;localStorage.setItem('abg_tower_floor',floor);localStorage.setItem('abg_tower_loot',loot);alert('Harika! '+floor+'. kata çıktın. Ödülün büyüdü.');}openFeature('tower');};
+  document.getElementById('towerLeave').onclick=()=>{if(loot>0){feathers+=loot;localStorage.setItem('abg_feathers',feathers);alert(loot+' tüy kazandın!');}floor=0;loot=0;localStorage.setItem('abg_tower_floor','0');localStorage.setItem('abg_tower_loot','0');renderMenu();openFeature('tower');};
+ }else if(which==='hatchling'){
+  title.textContent='🐣 YAVRU KUŞ YUVASI';
+  let pet=JSON.parse(localStorage.getItem('abg_hatchling')||'{"level":1,"hunger":65,"name":"Minik"}');
+  body.innerHTML='<div class="hubHero"><h3>🐣 '+safeGameText(pet.name)+' seni bekliyor!</h3><p>Yavru kuşunu besle, büyüt ve sürüne destek kazandır.</p></div><div class="hubStats"><span class="hubStat">⭐ Seviye '+pet.level+'</span><span class="hubStat">🍎 Tokluk '+pet.hunger+'%</span><span class="hubStat">🌈 Gökkuşağı tüyü bonusu</span></div><div class="hubTile" style="text-align:center"><div style="font-size:76px;filter:drop-shadow(0 8px 5px #765)">🐣</div><h3>Minik yavru</h3><p>10 normal tüy vererek besleyebilirsin.</p><button class="featureAction" id="feedHatchling">🍎 BESLE · 10 🪶</button></div>';
+  document.getElementById('feedHatchling').onclick=()=>{if(feathers<10){alert('Beslemek için 10 tüy gerekiyor.');return;}feathers-=10;pet.hunger=Math.min(100,pet.hunger+35);if(pet.hunger>=100){pet.level++;pet.hunger=45;}localStorage.setItem('abg_feathers',feathers);localStorage.setItem('abg_hatchling',JSON.stringify(pet));openFeature('hatchling');};
+ }else if(which==='clan'){
+  title.textContent='🛡️ KLAN SALONU';
+  const clan=JSON.parse(localStorage.getItem('abg_clan')||'null');
+  body.innerHTML='<div class="hubHero"><h3>Birlikte daha güçlü!</h3><p>Klan görevi puanlarını bu cihazda biriktir. Çevrim içi oyuncu eşleştirmesi henüz etkin değil.</p></div><div class="hubTile"><h3>'+ (clan?'🛡️ '+safeGameText(clan):'Henüz bir klanın yok')+'</h3><p>Haftalık hedef: 500 puan · Klan sandığı: 3 görev</p><button class="featureAction" id="joinClan">'+(clan?'KLAN ADINI DEĞİŞTİR':'YENİ KLAN KUR')+'</button></div><p class="featureNote">Klan sistemi şu anda yerel prototiptir; gerçek oyuncularla çevrim içi sohbet veya ortak sunucu bulunmuyor.</p>';
+  document.getElementById('joinClan').onclick=()=>{let n=prompt('Klanına bir isim ver:',clan||'Cesur Kuşlar');if(n&&n.trim()){localStorage.setItem('abg_clan',JSON.stringify(n.trim().slice(0,22)));openFeature('clan');}};
+ }else if(which==='pass'){
+  title.textContent='🎟️ HAZİNE BİLETİ';
+  let pass=JSON.parse(localStorage.getItem('abg_pass')||'{"points":0,"claimed":[]}');
+  const rewards=[['🪶','10 tüy',10],['🗝️','2 anahtar',2],['🖤','15 kara inci',15],['✨','2 büyü kartı',2],['🎩','Özel şapka',1]];
+  body.innerHTML='<div class="hubHero"><h3>Sezon macerası</h3><p>Bölümleri tamamla, bilet puanı topla ve basamak basamak ödülleri aç.</p></div><div class="hubStats"><span class="hubStat">🎟️ '+pass.points+' puan</span><span class="hubStat">🏆 '+pass.claimed.length+'/5 ödül</span></div><div class="hubGrid">'+rewards.map((r,i)=>'<div class="hubTile"><h3>'+r[0]+' '+r[1]+'</h3><p>Gerekli puan: '+((i+1)*20)+'</p><button class="featureAction" data-pass="'+i+'" '+(pass.points<(i+1)*20||pass.claimed.includes(i)?'disabled':'')+'>'+(pass.claimed.includes(i)?'ALINDI':'ÖDÜLÜ AL')+'</button></div>').join('')+'</div>';
+  body.querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.pass);if(pass.points<(i+1)*20||pass.claimed.includes(i))return;pass.claimed.push(i);if(i===0)feathers+=10;if(i===1)keys+=2;if(i===2)localStorage.setItem('abg_pearls',Number(localStorage.getItem('abg_pearls')||80)+15);if(i===3)spellCount+=2;if(i===4)hatInventory.push('🎖️ Sezon şapkası');localStorage.setItem('abg_feathers',feathers);localStorage.setItem('abg_keys',keys);localStorage.setItem('abg_pass',JSON.stringify(pass));saveGameMeta2();openFeature('pass');});
+ }else if(which==='daily'||which==='eagle'){
+  title.textContent=which==='daily'?'📅 GÜNLÜK GÖREVLER':'🦅 KARTAL KAMPI';
+  const d=dailyData();body.innerHTML='<div class="hubHero"><h3>'+ (which==='daily'?'Her gün yeni hedefler!':'Kartalın sınavına hazır mısın?')+'</h3><p>'+ (which==='daily'?'Görevleri tamamla, tüy ve anahtar kazan.':'Üç aşamada hedefleri vur ve kartal madalyası için yarış.')+'</p></div><div class="hubGrid"><div class="hubTile"><h3>🎯 Atış ustası</h3><p>'+Math.min(3,d.plays)+'/3 atış</p></div><div class="hubTile"><h3>🏆 Zafer</h3><p>'+Math.min(1,d.wins)+'/1 bölüm</p></div><div class="hubTile"><h3>🗝️ Anahtar kullan</h3><p>'+Math.min(1,d.usedKey)+'/1 kullanım</p></div><div class="hubTile"><h3>🦅 Kartal madalyası</h3><p>'+(localStorage.getItem('abg_eagle')==='yes'?'Kazanıldı':'Henüz kazanılmadı')+'</p><button class="featureAction" id="enterEagle">GÖREVE GİR</button></div></div><button class="featureAction" id="dailyClaim" '+(d.plays>=3&&d.wins>=1&&d.usedKey>=1&&!d.claimed?'':'disabled')+'>GÜNLÜK ÖDÜLÜ AL · 3 🗝️ + 20 🪶</button>';
+  document.getElementById('enterEagle').onclick=()=>{eagleMode=true;selectedLevel=level;document.getElementById('featureModal').style.display='none';closeMenu();};
+  document.getElementById('dailyClaim').onclick=()=>{let q=dailyData();if(q.claimed||q.plays<3||q.wins<1||q.usedKey<1)return;q.claimed=true;keys+=3;feathers+=20;spellCount+=1;localStorage.setItem('abg_daily',JSON.stringify(q));localStorage.setItem('abg_keys',keys);localStorage.setItem('abg_feathers',feathers);saveGameMeta2();openFeature('daily');};
  }else if(which==='arena'){
   title.textContent='⚔️ ARENA — APK ↔ APK';
   body.innerHTML='<div class="featureGrid"><section class="featurePanel"><h3>🏟️ Aynı cihazda düello</h3><p>İki oyuncu aynı kuleyi sırayla oynasın. Daha yüksek puanı alan kazanır.</p><div class="featureForm"><label>Oyuncu 1<input id="arenaName1" maxlength="18" value="'+safeGameText(playerName)+'"></label><label>Oyuncu 2<input id="arenaName2" maxlength="18" value="Rakip"></label></div><button class="featureAction" id="startLocalArena">DÜELLOYU BAŞLAT</button></section><section class="featurePanel"><h3>📨 Android–Android kodlu kapışma</h3><p>Bir cihazda düello kodu oluştur, ikinci telefona gönder. Rakip kodunu buraya yapıştırıp aynı bölümü oyna.</p><textarea id="arenaCodeInput" placeholder="Rakibinin düello kodunu buraya yapıştır"></textarea><button class="featureAction" id="startCodeArena">KODLA KAPIŞ</button><p class="featureNote">Sunucusuz çalışır; kod mesajla paylaşılır. Canlı çevrim içi eşleşme değildir.</p></section></div>';
