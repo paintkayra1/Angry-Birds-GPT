@@ -145,7 +145,7 @@ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),stats=d
 let W=innerWidth,H=innerHeight,dpr=1,ground=0,level=1,stage=1,score=0,birds=[],blocks=[],pigs=[],particles=[],active=null,drag=false,aim={x:0,y:0},shots=0,won=false,lost=false,last=0;
 const rand=(a,b)=>a+Math.random()*(b-a);
 function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ground=H*.84;reset(false)}addEventListener('resize',resize);
-function reset(newLevel=false){if(newLevel)level++;blocks=[];pigs=[];particles=[];birds=Array.from({length:3},(_,i)=>{let idx=(selectedBird+i)%3;return{x:W*(.15-i*.055),y:ground-70+i*12,r:19-i,c:birdDefs[idx].color,vx:0,vy:0,live:true,ready:true,flockIndex:idx,power:birdDefs[idx].base+((birdLevels[idx]||1)-1)*4}});shots=0;won=false;lost=false;active=null;drag=false;birds[0].x=W*.15;birds[0].y=ground-112;
+function reset(newLevel=false){if(newLevel)level++;blocks=[];pigs=[];particles=[];birds=Array.from({length:5},(_,i)=>{let idx=(selectedBird+i)%birdDefs.length;return{x:W*(.15-i*.055),y:ground-70+i*12,r:19-i,c:birdDefs[idx].color,vx:0,vy:0,live:true,ready:true,flockIndex:idx,type:idx,specialUsed:false,power:birdDefs[idx].base+((birdLevels[idx]||1)-1)*4}});shots=0;won=false;lost=false;active=null;drag=false;birds[0].x=W*.15;birds[0].y=ground-112;
 const baseX=W*.66,scale=Math.min(1,(H/700));let floors=(level%3===0?3:2)+(stage===3?1:0);
 for(let row=0;row<floors;row++){let y=ground-35-row*72*scale;for(let col=0;col<2+(level%2);col++){blocks.push({x:baseX+col*57*scale,y,w:18*scale,h:68*scale,hp:1+Math.floor(level/4),type:(row+col)%3})}}
 blocks.push({x:baseX+25*scale,y:ground-35-floors*72*scale,w:90*scale,h:16*scale,hp:2,type:2});
@@ -160,13 +160,13 @@ function fire(){if(!active)return;let b=active;b.ready=false;const lv=birdLevels
 function down(e){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(!active){active=birds.find(b=>b.live&&b.ready);if(!active)return;active.x=W*.15;active.y=ground-112;active.vx=0;active.vy=0}if(Math.hypot(x-active.x,y-active.y)<65||Math.hypot(x-W*.15,y-(ground-112))<70){drag=true;aim={x,y};canvas.setPointerCapture(e.pointerId)}}
 function move(e){if(drag){const r=canvas.getBoundingClientRect();aim={x:Math.max(W*.15-85,Math.min(W*.15+8,e.clientX-r.left)),y:Math.max(ground-190,Math.min(ground-65,e.clientY-r.top))};active.x=aim.x;active.y=aim.y}}
 function up(){if(drag)fire()}canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
-function update(dt){let step=Math.min(dt/16.67,2);birds.forEach(b=>{if(!b.live||(!b.vx&&!b.vy))return;b.vy+=.42*step;b.x+=b.vx*step;b.y+=b.vy*step;b.vx*=.995;if(b.y+b.r>ground){b.y=ground-b.r;b.vy*=-.25;b.vx*=.75;if(Math.abs(b.vy)<1)b.vy=0}blocks.forEach(k=>{if(Math.abs(b.x-k.x)<b.r+k.w/2&&Math.abs(b.y-k.y)<b.r+k.h/2){k.hp-=Math.max(1,Math.floor((b.power||10)/12));burst(k.x,k.y,'#c28a55');b.vx*=.55;b.vy*=-.35;if(k.hp<=0)k.dead=true}});pigs.forEach(p=>{if(p.alive&&Math.hypot(b.x-p.x,b.y-p.y)<b.r+p.r){p.alive=false;score+=500;feathers+=1;localStorage.setItem('abg_feathers',feathers);burst(p.x,p.y,'#82d84b');b.vx*=.65}});if(b.x>W+100||b.y>H+100)b.live=false});blocks=blocks.filter(b=>!b.dead);particles.forEach(p=>{p.x+=p.vx*step;p.y+=p.vy*step;p.vy+=.15*step;p.life-=.025*step});particles=particles.filter(p=>p.life>0);
+function update(dt){let step=Math.min(dt/16.67,2);birds.forEach(b=>{if(!b.live||(!b.vx&&!b.vy))return;b.vy+=.42*step;b.x+=b.vx*step;b.y+=b.vy*step;b.vx*=.995;if(b.y+b.r>ground){b.y=ground-b.r;b.vy*=-.25;b.vx*=.75;if(Math.abs(b.vy)<1)b.vy=0}blocks.forEach(k=>{if(Math.abs(b.x-k.x)<b.r+k.w/2&&Math.abs(b.y-k.y)<b.r+k.h/2){k.hp-=Math.max(1,Math.floor((b.power||10)/12));k.hit=true;k.vx=(k.vx||0)+b.vx*.16;k.vy=(k.vy||0)-1.4;burst(k.x,k.y,'#c28a55');b.vx*=.55;b.vy*=-.35;if(k.hp<=0)k.dead=true}});pigs.forEach(p=>{if(p.alive&&Math.hypot(b.x-p.x,b.y-p.y)<b.r+p.r){let dmg=Math.max(1,Math.floor((b.power||10)/10));if(p.boss){p.hp=(p.hp||5)-dmg;if(p.hp<=0){p.alive=false;score+=1800;feathers+=6;localStorage.setItem('abg_feathers',feathers)}}else{p.alive=false;score+=500;feathers+=1;localStorage.setItem('abg_feathers',feathers)}burst(p.x,p.y,'#82d84b');b.vx*=.65}});if(b.x>W+100||b.y>H+100)b.live=false});blocks=blocks.filter(b=>!b.dead);particles.forEach(p=>{p.x+=p.vx*step;p.y+=p.vy*step;p.vy+=.15*step;p.life-=.025*step});particles=particles.filter(p=>p.life>0);
 if(!won&&pigs.every(p=>!p.alive)){won=true;score+=1000;feathers+=5;localStorage.setItem('abg_feathers',feathers);stats.textContent='Bölüm '+level+' · ⭐ '+score;showPanel(stage<3?'Aşama '+stage+' tamamlandı! 🎉':'Bölüm tamamlandı! 🎉',stage<3?'Harika atış! Sonraki kule odası açıldı.':'Üç aşamayı da bitirdin. Yeni bölüm seni bekliyor.',stage<3?'Sonraki aşama':'Sonraki bölüm')}
 else if(!lost&&birds.every(b=>!b.live)&&!active&&!won){lost=true;showPanel('Tekrar dene!','Domuzlar hâlâ ayakta. Bir kez daha dene!','Yeniden başla')}
 }
 function showPanel(t,m,btn){document.getElementById('panelTitle').textContent=t;document.getElementById('panelText').textContent=m;document.getElementById('next').textContent=btn;panel.style.display='flex'}
 
-let selectedBird=0,feathers=Number(localStorage.getItem('abg_feathers')||0),birdLevels=JSON.parse(localStorage.getItem('abg_bird_levels')||'[1,1,1]');const birdDefs=[{name:'Kırmızı',base:10,color:'#e83d32'},{name:'Chuck',base:11,color:'#f3c83d'},{name:'Mavi',base:9,color:'#4c9ce8'}];
+let selectedBird=0,feathers=Number(localStorage.getItem('abg_feathers')||0),birdLevels=JSON.parse(localStorage.getItem('abg_bird_levels')||'[1,1,1]');const birdDefs=[{name:'Kırmızı',base:10,color:'#e84135',kind:'rage',ability:'Öfke dalgası'},{name:'Chuck',base:11,color:'#f5c83d',kind:'speed',ability:'Şimşek hızı'},{name:'Mavi Üçlü',base:9,color:'#4c9ce8',kind:'triple',ability:'Üçlü saldırı'},{name:'Matilda',base:12,color:'#f5f0df',kind:'egg',ability:'Yumurta bombası'},{name:'Bomba',base:13,color:'#36363d',kind:'bomb',ability:'Kara patlama'},{name:'Hal',base:10,color:'#55b95c',kind:'boomerang',ability:'Geri dönüş'},{name:'Terence',base:16,color:'#a93b34',kind:'heavy',ability:'Dev darbe'},{name:'Stella',base:11,color:'#f4a7d5',kind:'bubble',ability:'Baloncuk tuzağı'},{name:'Bubbles',base:12,color:'#ed8b36',kind:'inflate',ability:'Şişirici darbe'},{name:'Silver',base:13,color:'#c8d2dc',kind:'dive',ability:'Hava dalışı'},{name:'Melody',base:14,color:'#8b68cf',kind:'echo',ability:'Ses patlaması'},{name:'Leonard',base:13,color:'#70a957',kind:'slime',ability:'Sümük sıçraması'}];
 let selectedLevel=1,unlockedLevel=Number(localStorage.getItem('abg_unlocked')||1),playerName=localStorage.getItem('abg_name')||'paintkayra',keys=Number(localStorage.getItem('abg_keys')||3),wins=Number(localStorage.getItem('abg_wins')||0),musicOn=localStorage.getItem('abg_music')!=='off',audioCtx=null,musicTimer=null,eagleMode=false;
 const menu=document.getElementById('mainMenu');
 function todayKey(){return new Date().toISOString().slice(0,10)}
@@ -200,6 +200,76 @@ document.getElementById('menuReset').onclick=()=>{level=selectedLevel;closeMenu(
 document.getElementById('next').onclick=()=>{if(won&&stage<3){stage++;reset(false);return}if(won){stage=1;wins++;localStorage.setItem('abg_wins',wins);unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false}keys=Math.min(9,keys+1);localStorage.setItem('abg_keys',keys);selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false);openMenu()}else{reset(false);openMenu()}};
 
 document.getElementById('restart').onclick=()=>reset(false);addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')reset(false)});
+
+let unlockedBirds=[];try{unlockedBirds=JSON.parse(localStorage.getItem('abg_unlocked_birds')||'[0,1,2]')}catch(_){unlockedBirds=[0,1,2]}
+if(!Array.isArray(unlockedBirds)||!unlockedBirds.length)unlockedBirds=[0,1,2];
+let spellCount=Number(localStorage.getItem('abg_spells')||3),selectedSpell=0;
+const spellDefs=[{name:'Altın ördek',icon:'🦆'},{name:'Buz fırtınası',icon:'❄️'},{name:'Yıldırım',icon:'⚡'}];
+function birdKeyCost(i){return 4+Math.floor((i-3)*1.15)}
+function isBirdUnlocked(i){return unlockedBirds.includes(i)}
+function saveGameMeta(){localStorage.setItem('abg_unlocked_birds',JSON.stringify(unlockedBirds));localStorage.setItem('abg_spells',String(spellCount))}
+renderFlock=function(){
+ const d=birdDefs[selectedBird],open=isBirdUnlocked(selectedBird),lv=birdLevels[selectedBird]||1,cost=lv*5;
+ document.getElementById('birdName').textContent=open?d.name:'🔒 '+d.name;
+ document.getElementById('birdLevel').textContent=open?lv:'—';
+ document.getElementById('birdPower').textContent=open?d.base+(lv-1)*4:'?';
+ document.getElementById('featherCount').textContent=feathers;
+ document.getElementById('flockPower').textContent=unlockedBirds.reduce((n,i)=>n+birdDefs[i].base+((birdLevels[i]||1)-1)*4,0);
+ document.getElementById('featherFill').style.width=open?Math.min(100,feathers/cost*100)+'%':'0%';
+ const up=document.getElementById('upgradeBird');
+ if(!open){up.textContent='KİLİDİ AÇ · '+birdKeyCost(selectedBird)+' 🗝️';up.disabled=keys<birdKeyCost(selectedBird);document.getElementById('birdHint').textContent='Özel yetenek: '+d.ability+'. Anahtarla sürüne kat.';}
+ else{up.textContent=lv>=15?'EN YÜKSEK SEVİYE':'GÜÇLENDİR · '+cost+' 🪶';up.disabled=lv>=15||feathers<cost;document.getElementById('birdHint').textContent=d.ability+' · '+(feathers<cost?(cost-feathers)+' tüy daha gerekiyor.':'Kuşunu güçlendirmeye hazırsın!');}
+ const svg=document.getElementById('birdPortrait');svg.classList.remove('cardLevelUp');void svg.offsetWidth;svg.classList.add('cardLevelUp');
+ svg.innerHTML='<defs><radialGradient id="pgrad" cx="30%" cy="22%"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="'+d.color+'"/><stop offset="1" stop-color="#332b38"/></radialGradient></defs><ellipse cx="70" cy="121" rx="39" ry="8" fill="#563b28" opacity=".2"/><path d="M31 83 Q8 61 20 40 Q42 43 51 68 M108 83 Q132 61 120 40 Q98 43 89 68" fill="'+d.color+'" stroke="#55342e" stroke-width="4"/><path d="M27 79 Q17 30 53 16 Q88 -2 116 36 Q136 75 106 108 Q72 134 39 108Z" fill="url(#pgrad)" stroke="#57372f" stroke-width="5"/><path d="M46 28 Q32 3 54 7 Q67 9 69 29 M72 25 Q88 -1 101 13 Q104 23 88 36" fill="'+d.color+'" stroke="#57372f" stroke-width="4"/><ellipse cx="73" cy="89" rx="31" ry="24" fill="#fff1dc"/><path d="M48 50 Q62 38 79 50" fill="none" stroke="#35231f" stroke-width="8"/><ellipse cx="78" cy="58" rx="12" ry="15" fill="#fff"/><circle cx="82" cy="59" r="5" fill="#211b1a"/><path d="M91 73 L128 84 L92 98Z" fill="#ffc139" stroke="#91551e" stroke-width="4"/>';
+ document.getElementById('flockCard').dataset.tier=String(Math.min(4,1+Math.floor((lv-1)/4)));
+ document.getElementById('keyCount').textContent=keys;document.getElementById('keysHud').textContent=keys;
+ document.getElementById('castSpell').textContent='✨ '+spellDefs[selectedSpell].name+' ('+spellCount+')';
+};
+document.getElementById('birdPrev').onclick=()=>{selectedBird=(selectedBird+birdDefs.length-1)%birdDefs.length;renderFlock()};
+document.getElementById('birdNext').onclick=()=>{selectedBird=(selectedBird+1)%birdDefs.length;renderFlock()};
+document.getElementById('upgradeBird').onclick=()=>{
+ if(!isBirdUnlocked(selectedBird)){const c=birdKeyCost(selectedBird);if(keys<c)return;keys-=c;unlockedBirds.push(selectedBird);localStorage.setItem('abg_keys',String(keys));saveGameMeta();renderFlock();featherBurst();return;}
+ const lv=birdLevels[selectedBird]||1,c=lv*5;if(lv>=15||feathers<c)return;feathers-=c;birdLevels[selectedBird]=lv+1;localStorage.setItem('abg_feathers',String(feathers));localStorage.setItem('abg_bird_levels',JSON.stringify(birdLevels));renderFlock();featherBurst();
+};
+const resetBeforeBoss=reset;
+reset=function(increment){resetBeforeBoss(increment);blocks.forEach(k=>{k.vx=0;k.vy=0;k.hit=false;});if(level%5===0||stage===3){const p=pigs[pigs.length-1];if(p){p.boss=true;p.r*=1.4;p.hp=4+Math.floor(level/3);p.maxHp=p.hp;}}};
+const drawPigBeforeBoss=drawPig;
+drawPig=function(p){drawPigBeforeBoss(p);if(p.boss){ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#f2c34e';ctx.strokeStyle='#805526';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-p.r*.8,-p.r*.62);ctx.lineTo(-p.r*.55,-p.r*1.28);ctx.lineTo(-p.r*.12,-p.r*.87);ctx.lineTo(p.r*.22,-p.r*1.35);ctx.lineTo(p.r*.48,-p.r*.8);ctx.lineTo(p.r*.83,-p.r*.58);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#813b2b';ctx.fillRect(-p.r,-p.r*1.62,p.r*2,5);ctx.fillStyle='#f8e2a0';ctx.fillRect(-p.r,-p.r*1.62,p.r*2*Math.max(0,p.hp/p.maxHp),5);ctx.restore();}};
+const stockBirdDraw=drawBird;
+drawBird=function(b){
+ stockBirdDraw(b);const d=birdDefs[b.flockIndex||0],r=b.r;ctx.save();ctx.translate(b.x,b.y);ctx.strokeStyle='#fff9';ctx.lineWidth=Math.max(1,r*.055);ctx.lineCap='round';
+ for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-r*.83,-r*.12+i*r*.11);ctx.quadraticCurveTo(-r*1.1,-r*.3+i*r*.12,-r*1.22,-r*.48+i*r*.12);ctx.stroke();}
+ ctx.fillStyle='#fff8';ctx.beginPath();ctx.arc(r*.35,-r*.32,Math.max(1,r*.055),0,Math.PI*2);ctx.fill();
+ if(d.kind==='bomb'){ctx.fillStyle='#292a31';ctx.beginPath();ctx.roundRect(-r*.12,-r*1.18,r*.25,r*.28,4);ctx.fill();ctx.strokeStyle='#ffcf55';ctx.beginPath();ctx.moveTo(r*.02,-r*1.18);ctx.quadraticCurveTo(r*.42,-r*1.65,r*.62,-r*1.38);ctx.stroke();}
+ else if(d.kind==='triple'){ctx.fillStyle=d.color;for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(-r*.36+i*r*.34,-r*1.02,r*.14,r*.31,(i-1)*.25,0,Math.PI*2);ctx.fill();}}
+ else if(d.kind==='speed'||d.kind==='boomerang'){ctx.fillStyle=d.color;ctx.beginPath();ctx.moveTo(-r*.5,-r*.78);ctx.lineTo(-r*.18,-r*1.36);ctx.lineTo(r*.05,-r*.78);ctx.fill();}
+ if((birdLevels[b.flockIndex]||1)>=5){ctx.globalAlpha=.55;ctx.strokeStyle='#fff28b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r*1.35,-2.6,.7);ctx.stroke();}
+ ctx.restore();
+};
+function useBirdPower(){
+ const b=birds.find(v=>v.live&&!v.ready&&!v.specialUsed);if(!b){alert('Önce bir kuş fırlat.');return;}
+ const d=birdDefs[b.flockIndex||0];b.specialUsed=true;
+ if(d.kind==='speed'){b.vx*=1.9;b.vy*=1.2;burst(b.x,b.y,'#ffe36b');}
+ else if(d.kind==='boomerang'){b.vx=-Math.abs(b.vx)*1.35;b.vy-=5;burst(b.x,b.y,'#8de7c6');}
+ else if(d.kind==='triple'){for(let j=0;j<2;j++)birds.push({x:b.x,y:b.y+(j?8:-8),r:13,c:d.color,vx:b.vx*.9,vy:b.vy+(j?-2:2),live:true,ready:false,flockIndex:b.flockIndex,type:b.flockIndex,power:b.power*.7,specialUsed:true});burst(b.x,b.y,'#8bd6ff');}
+ else{
+  const radius=d.kind==='heavy'?155:(d.kind==='bomb'?135:105),damage=d.kind==='heavy'?5:3;
+  blocks.forEach(k=>{if(Math.hypot(k.x-b.x,k.y-b.y)<radius){k.hp-=damage;k.hit=true;k.vx=(k.vx||0)+(k.x-b.x)*.025;if(k.hp<=0)k.dead=true;}});
+  pigs.forEach(p=>{if(p.alive&&Math.hypot(p.x-b.x,p.y-b.y)<radius+p.r){if(p.boss){p.hp-=damage;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive){score+=p.boss?1800:500;feathers+=p.boss?6:1;}}});
+  localStorage.setItem('abg_feathers',String(feathers));burst(b.x,b.y,d.color);
+ }
+}
+function castSpell(){
+ if(spellCount<=0){alert('Büyü kartın kalmadı. Bölüm kazanarak yeni kart topla.');return;}
+ spellCount--;localStorage.setItem('abg_spells',String(spellCount));
+ if(selectedSpell===0){pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp-=2;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});burst(W*.72,H*.4,'#f7d45b');}
+ else if(selectedSpell===1){blocks.forEach(k=>{k.hp-=2;k.hit=true;if(k.hp<=0)k.dead=true;});pigs.forEach(p=>{if(p.alive&&p.boss)p.hp-=1;});burst(W*.7,H*.52,'#9ce8ff');}
+ else{pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp-=3;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});blocks.forEach(k=>{k.hp-=1;k.hit=true;if(k.hp<=0)k.dead=true;});burst(W*.72,H*.5,'#ffe96a');}
+ feathers+=2;localStorage.setItem('abg_feathers',String(feathers));document.getElementById('castSpell').textContent='✨ '+spellDefs[selectedSpell].name+' ('+spellCount+')';
+}
+document.getElementById('birdSkill').onclick=useBirdPower;
+document.getElementById('castSpell').onclick=castSpell;
+
 function loop(t){update(t-last||16);last=t;draw();requestAnimationFrame(loop)}resize();requestAnimationFrame(loop);
 })();
 </script></body></html>
