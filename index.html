@@ -270,6 +270,63 @@ function castSpell(){
 document.getElementById('birdSkill').onclick=useBirdPower;
 document.getElementById('castSpell').onclick=castSpell;
 
+
+let hatInventory=[];try{hatInventory=JSON.parse(localStorage.getItem('abg_hats')||'[]')}catch(_){hatInventory=[]}
+let arenaMode=false,arenaTurn=0,arenaNames=[],arenaScores=[0,0],arenaOpponent=null,arenaPending=false,arenaFinished=false,arenaLastCode='';
+const spellNames=['Altın ördek yağmuru','Buz fırtınası','Yıldırım'];
+const hatNames=['👑','🎩','🪖','🌟','🧢','🦋','🎓','🪶'];
+function safeGameText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveGameMeta2(){localStorage.setItem('abg_unlocked_birds',JSON.stringify(unlockedBirds));localStorage.setItem('abg_spells',String(spellCount));localStorage.setItem('abg_hats',JSON.stringify(hatInventory));}
+function openFeature(which){
+ const modal=document.getElementById('featureModal'),title=document.getElementById('featureTitle'),body=document.getElementById('featureBody');modal.style.display='flex';
+ if(which==='collection'){
+  title.textContent='🐦 KUŞ KOLEKSİYONU';
+  const cards=birdDefs.map((d,i)=>'<div class="collectionItem"><div class="collectionOrb" style="background:radial-gradient(circle at 30% 25%,#fff,'+d.color+')">'+(isBirdUnlocked(i)?'🐦':'🔒')+'</div><strong>'+safeGameText(d.name)+'</strong><small>'+safeGameText(d.ability)+'</small><button data-bird="'+i+'">'+(isBirdUnlocked(i)?(selectedBird===i?'SEÇİLİ':'KUŞU SEÇ'):'AÇ · '+birdKeyCost(i)+' 🗝️')+'</button></div>').join('');
+  body.innerHTML='<div class="featureStats">🗝️ '+keys+' anahtar　 🪶 '+feathers+' tüy　 🐦 '+unlockedBirds.length+'/12 kuş</div><div class="collectionGrid">'+cards+'</div>';
+  body.querySelectorAll('[data-bird]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.bird);if(!isBirdUnlocked(i)){const c=birdKeyCost(i);if(keys<c){alert('Bu kuş için '+c+' anahtar gerekiyor.');return;}keys-=c;unlockedBirds.push(i);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();}selectedBird=i;renderFlock();openFeature('collection');});
+ }else if(which==='arena'){
+  title.textContent='⚔️ ARENA — APK ↔ WINDOWS';
+  body.innerHTML='<div class="featureGrid"><section class="featurePanel"><h3>🏟️ Aynı cihazda düello</h3><p>İki oyuncu aynı kuleyi sırayla oynasın. Daha yüksek puanı alan kazanır.</p><div class="featureForm"><label>Oyuncu 1<input id="arenaName1" maxlength="18" value="'+safeGameText(playerName)+'"></label><label>Oyuncu 2<input id="arenaName2" maxlength="18" value="Rakip"></label></div><button class="featureAction" id="startLocalArena">DÜELLOYU BAŞLAT</button></section><section class="featurePanel"><h3>📨 Android–Windows kodlu kapışma</h3><p>Bir cihazda düello kodu oluştur, diğer cihaza gönder. Rakip kodunu buraya yapıştırıp aynı bölümü oyna.</p><textarea id="arenaCodeInput" placeholder="Rakibinin düello kodunu buraya yapıştır"></textarea><button class="featureAction" id="startCodeArena">KODLA KAPIŞ</button><p class="featureNote">Sunucusuz çalışır; kod mesajla paylaşılır. Canlı çevrim içi eşleşme değildir.</p></section></div>';
+  document.getElementById('startLocalArena').onclick=()=>startArena(document.getElementById('arenaName1').value.trim()||playerName,document.getElementById('arenaName2').value.trim()||'Rakip',null);
+  document.getElementById('startCodeArena').onclick=()=>{try{const data=readArenaCode(document.getElementById('arenaCodeInput').value);startArena(playerName,data.name||'Rakip',data);}catch(_){alert('Kod okunamadı. Tam kodu yeniden yapıştır.');}};
+ }else if(which==='spells'){
+  title.textContent='✨ BÜYÜLER & ŞAPKALAR';
+  const cards=[['🦆','Altın ördek','Normal domuzları temizler; patrona hasar verir.'],['❄️','Buz fırtınası','Yapıları çatlatır ve patronu yavaşlatır.'],['⚡','Yıldırım','Domuzlara ve kuleye ağır darbe vurur.']];
+  body.innerHTML='<div class="featureStats">✨ '+spellCount+' büyü kartı　🎩 '+hatInventory.length+' şapka</div><div class="featureGrid">'+cards.map((c,i)=>'<section class="featurePanel"><h3>'+c[0]+' '+c[1]+'</h3><p>'+c[2]+'</p><button class="featureAction" data-spell="'+i+'">'+(selectedSpell===i?'SEÇİLİ':'BU BÜYÜYÜ SEÇ')+'</button></section>').join('')+'</div><div class="featureStats"><button class="featureAction" id="buyHat">🎁 ŞAPKA SANDIĞI · 3 🗝️</button></div>';
+  body.querySelectorAll('[data-spell]').forEach(btn=>btn.onclick=()=>{selectedSpell=Number(btn.dataset.spell);localStorage.setItem('abg_selected_spell',String(selectedSpell));renderFlock();openFeature('spells');});
+  document.getElementById('buyHat').onclick=()=>{if(keys<3){alert('Şapka sandığı için 3 anahtar gerekiyor.');return;}keys-=3;hatInventory.push(hatNames[Math.floor(Math.random()*hatNames.length)]);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();openFeature('spells');};
+ }else{
+  title.textContent='🎁 GÜNLÜK GÖREVLER & ÖDÜLLER';const d=dailyData(),ready=d.plays>=3&&d.wins>=1&&d.usedKey>=1&&!d.claimed;
+  body.innerHTML='<div class="featureGrid"><section class="featurePanel"><h3>📅 Bugünün görevleri</h3><p>🎯 3 atış yap: '+Math.min(3,d.plays)+'/3</p><p>🏆 1 bölüm kazan: '+Math.min(1,d.wins)+'/1</p><p>🗝️ 1 anahtar kullan: '+Math.min(1,d.usedKey)+'/1</p><button class="featureAction" id="claimDaily" '+(ready?'':'disabled')+'>ÖDÜLÜ AL</button><p class="featureNote">Ödül: 3 anahtar, 20 tüy ve 2 büyü kartı.</p></section><section class="featurePanel"><h3>🦅 Kartal görevi</h3><p>3 aşamayı tamamla, kartal madalyasını kazan.</p><p>'+(localStorage.getItem('abg_eagle')==='yes'?'🏅 Madalya sende!':'Henüz madalya yok.')+'</p><button class="featureAction" id="eagleModalStart">KARTAL GÖREVİNE GİR</button></section></div>';
+  const claim=document.getElementById('claimDaily');if(claim)claim.onclick=()=>{const q=dailyData();if(q.plays<3||q.wins<1||q.usedKey<1||q.claimed)return;q.claimed=true;localStorage.setItem('abg_daily',JSON.stringify(q));keys=Math.min(99,keys+3);feathers+=20;spellCount+=2;localStorage.setItem('abg_keys',String(keys));localStorage.setItem('abg_feathers',String(feathers));saveGameMeta2();openFeature('extras');};
+  document.getElementById('eagleModalStart').onclick=()=>{eagleMode=true;selectedLevel=level;closeMenu();};
+ }
+}
+function makeArenaCode(name,points){const data={id:'ABG-ARENA',v:1,level:level,stage:1,score:Math.max(0,Math.floor(points)),name:name,shots:shots,date:new Date().toISOString().slice(0,10)};return btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function readArenaCode(code){const raw=atob(String(code).trim().replace(/-/g,'+').replace(/_/g,'/'));const d=JSON.parse(decodeURIComponent(escape(raw)));if(d.id!=='ABG-ARENA'||d.v!==1||!Number.isFinite(d.score)||!Number.isFinite(d.level))throw Error('bad code');return d;}
+function startArena(p1,p2,opponent){arenaMode=true;arenaPending=false;arenaFinished=false;arenaTurn=0;arenaNames=[(p1||playerName||'Oyuncu 1').slice(0,18),(p2||'Rakip').slice(0,18)];arenaScores=[0,0];arenaOpponent=opponent||null;score=0;selectedLevel=Math.max(1,Math.min(40,Number(opponent&&opponent.level)||selectedLevel));level=selectedLevel;stage=1;document.getElementById('featureModal').style.display='none';closeMenu();updateArenaBadge();}
+function updateArenaBadge(){const e=document.getElementById('arenaBadge');if(arenaMode){e.style.display='inline-block';e.textContent='⚔️ '+arenaNames[arenaTurn]+' · '+(arenaTurn+1)+'/2';}else e.style.display='none';}
+function shareArenaCode(){if(!arenaLastCode)return;try{if(navigator.share){navigator.share({title:'Angry Birds GPT Arena',text:'Düello kodum: '+arenaLastCode}).catch(()=>prompt('Kodu diğer cihaza gönder:',arenaLastCode));}else prompt('Kodu diğer cihaza gönder:',arenaLastCode);}catch(_){prompt('Kodu kopyala:',arenaLastCode);}}
+function finishArenaRound(){
+ const points=score;
+ if(arenaOpponent){arenaLastCode=makeArenaCode(arenaNames[0],points);const enemy=Math.floor(arenaOpponent.score);arenaMode=false;arenaFinished=true;showPanel(points>enemy?'KAZANDIN! 🏆':points<enemy?'RAKİP KAZANDI!':'BERABERE!',arenaNames[0]+': '+points+' puan · '+arenaNames[1]+': '+enemy+' puan. Kendi kodunu gönderip rövanş yapabilirsin.','Menüye dön');}
+ else if(arenaTurn===0){arenaScores[0]=points;arenaTurn=1;score=0;reset(false);arenaPending=true;updateArenaBadge();showPanel('SIRA '+arenaNames[1]+'’DE! ⚔️',arenaNames[0]+' '+points+' puan yaptı. Aynı kuleyi ikinci oyuncu oynayacak.','Oyuncu 2 başlasın');}
+ else{arenaScores[1]=points;const winner=arenaScores[0]===arenaScores[1]?'BERABERE!':(arenaScores[0]>arenaScores[1]?arenaNames[0]+' KAZANDI! 🏆':arenaNames[1]+' KAZANDI! 🏆');const i=arenaScores[0]>=arenaScores[1]?0:1;arenaLastCode=makeArenaCode(arenaNames[i],arenaScores[i]);arenaMode=false;arenaFinished=true;updateArenaBadge();showPanel(winner,arenaNames[0]+': '+arenaScores[0]+' puan · '+arenaNames[1]+': '+arenaScores[1]+' puan. Sonucu kodla arkadaşına gönderebilirsin.','Menüye dön');}
+ document.getElementById('shareBattle').style.display='inline-block';
+}
+document.getElementById('quickActions').querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>openFeature(b.dataset.feature));
+document.getElementById('featureClose').onclick=()=>document.getElementById('featureModal').style.display='none';
+document.getElementById('keyInfo').onclick=()=>openFeature('collection');
+document.getElementById('shareBattle').onclick=shareArenaCode;
+document.getElementById('next').onclick=()=>{
+ if(arenaFinished){arenaFinished=false;document.getElementById('shareBattle').style.display='none';openMenu();return;}
+ if(arenaPending){arenaPending=false;panel.style.display='none';updateArenaBadge();return;}
+ if(arenaMode&&(won||lost)){finishArenaRound();return;}
+ if(won&&stage<3){stage++;reset(false);return;}
+ if(won){stage=1;wins++;localStorage.setItem('abg_wins',wins);unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false;}keys=Math.min(99,keys+1);spellCount=Math.min(99,spellCount+1);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false);openMenu();}
+ else{reset(false);openMenu();}
+};
+
 function loop(t){update(t-last||16);last=t;draw();requestAnimationFrame(loop)}resize();requestAnimationFrame(loop);
 })();
 </script></body></html>
