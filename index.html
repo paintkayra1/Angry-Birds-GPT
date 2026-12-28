@@ -121,6 +121,24 @@
  .featureGrid{grid-template-columns:1fr;overflow:auto}
 }
 
+
+/* Modal content uses remaining height instead of overflowing below the viewport. */
+#featureBody{display:flex;flex-direction:column;gap:7px;overflow:hidden}
+#featureBody>.featureStats{flex:0 0 auto}
+#featureBody>.collectionGrid,#featureBody>.featureGrid{height:auto;flex:1 1 0;min-height:0}
+#featureBody>.featureGrid{grid-template-rows:minmax(0,1fr)}
+#featureBody>.collectionGrid{grid-template-rows:repeat(2,minmax(0,1fr))}
+#featureBody>.featureStats:last-child{padding-top:2px}
+#startScreen .coverCard{max-height:94dvh;overflow:hidden}
+@media(orientation:landscape) and (max-height:600px){
+ #startScreen{padding:7px}
+ #startScreen .coverCard{width:min(480px,88vw);padding:9px;border-radius:17px}
+ #startScreen .coverArt{height:42dvh;max-height:220px;object-fit:cover}
+ #startScreen h1{font-size:clamp(18px,4vh,28px);margin:7px 0 2px}
+ #startScreen p{font-size:11px;margin:2px 0 8px}
+ #playGame{padding:8px 28px;font-size:16px}
+}
+
 </style></head><body><canvas id="game"></canvas>
 <div id="mainMenu">
  <div class="menuTop"><button id="renamePlayer">✏️ İsim değiştir</button><div class="menuLogo">🐦 ANGRY BIRDS GPT</div><button id="musicToggle">♫ Müzik: Açık</button></div>
