@@ -173,6 +173,21 @@
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),stats=document.getElementById('stats'),panel=document.getElementById('panel');
+/* Android 12 / older Nox WebView compatibility: Canvas roundRect is not
+   implemented in every embedded Chromium build. Keep the draw loop alive. */
+if(ctx && typeof ctx.roundRect!=='function'){
+ ctx.roundRect=function(x,y,w,h,r){
+  let a=Array.isArray(r)?r:[r,r,r,r];
+  const tl=Math.max(0,Math.min(a[0]||0,Math.abs(w)/2,Math.abs(h)/2));
+  const tr=Math.max(0,Math.min(a[1]||0,Math.abs(w)/2,Math.abs(h)/2));
+  const br=Math.max(0,Math.min(a[2]||0,Math.abs(w)/2,Math.abs(h)/2));
+  const bl=Math.max(0,Math.min(a[3]||0,Math.abs(w)/2,Math.abs(h)/2));
+  this.moveTo(x+tl,y);this.lineTo(x+w-tr,y);this.quadraticCurveTo(x+w,y,x+w,y+tr);
+  this.lineTo(x+w,y+h-br);this.quadraticCurveTo(x+w,y+h,x+w-br,y+h);
+  this.lineTo(x+bl,y+h);this.quadraticCurveTo(x,y+h,x,y+h-bl);
+  this.lineTo(x,y+tl);this.quadraticCurveTo(x,y,x+tl,y);this.closePath();
+ };
+}
 let W=innerWidth,H=innerHeight,dpr=1,ground=0,level=1,stage=1,score=0,birds=[],blocks=[],pigs=[],particles=[],active=null,drag=false,aim={x:0,y:0},shots=0,won=false,lost=false,last=0;
 const rand=(a,b)=>a+Math.random()*(b-a);
 function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ground=H*.84;reset(false)}addEventListener('resize',resize);
