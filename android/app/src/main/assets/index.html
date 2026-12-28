@@ -141,6 +141,17 @@
 
 
 #birdSkill.skillReady{background:linear-gradient(135deg,#fff28a,#ff9b35);box-shadow:0 0 0 4px #fff7,0 0 22px #ffd24f;transform:scale(1.04)}
+
+#gameHudExtras{position:fixed;z-index:12;top:auto;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:none;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;padding:6px 8px;pointer-events:none}
+#gameHudExtras button{pointer-events:auto;min-height:44px;padding:10px 12px;border-radius:14px;font-size:clamp(12px,2.8vw,15px);touch-action:manipulation}
+#gameHudExtras #birdSkill{background:linear-gradient(135deg,#fff5a5,#ffb32e);border:2px solid #fff;box-shadow:0 0 0 2px #b16c23,0 4px 0 #9d5e1d,0 0 18px #ffe36b88}
+#gameHudExtras #birdSkill:disabled{opacity:.58;filter:grayscale(.5)}
+#gameHudExtras #birdSkill.skillReady{background:linear-gradient(135deg,#fff28a,#ff8b32);box-shadow:0 0 0 3px #fff,0 0 26px #ffd24f;transform:scale(1.04)}
+.spellGrid{height:calc(100% - 65px);overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start}
+.spellGrid .featurePanel{min-height:130px}
+@media(max-width:520px){.spellGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.spellGrid .featurePanel{padding:9px}.spellGrid .featurePanel h3{font-size:14px}.spellGrid .featurePanel p{font-size:12px}#gameHudExtras{gap:5px}#gameHudExtras button{padding:9px 10px;min-height:42px}}
+@media(orientation:landscape) and (max-height:500px){#gameHudExtras{justify-content:flex-end;top:48px;bottom:auto;left:auto;right:6px;width:160px;flex-direction:column;align-items:stretch}#gameHudExtras button{min-height:36px}#hud{padding:6px}}
+
 </style></head><body><canvas id="game"></canvas>
 <div id="mainMenu">
  <div class="menuTop"><button id="renamePlayer">✏️ İsim değiştir</button><div class="menuLogo">🐦 ANGRY BIRDS GPT</div><button id="musicToggle">♫ Müzik: Açık</button></div>
@@ -224,7 +235,7 @@ document.getElementById('restart').onclick=()=>reset(false);addEventListener('ke
 let unlockedBirds=[];try{unlockedBirds=JSON.parse(localStorage.getItem('abg_unlocked_birds')||'[0,1,2]')}catch(_){unlockedBirds=[0,1,2]}
 if(!Array.isArray(unlockedBirds)||!unlockedBirds.length)unlockedBirds=[0,1,2];
 let spellCount=Number(localStorage.getItem('abg_spells')||3),selectedSpell=0;
-const spellDefs=[{name:'Altın ördek',icon:'🦆'},{name:'Buz fırtınası',icon:'❄️'},{name:'Yıldırım',icon:'⚡'}];
+const spellDefs=[{name:'Altın ördek',icon:'🦆'},{name:'Buz fırtınası',icon:'❄️'},{name:'Acı biber',icon:'🌶️'},{name:'Domuz şişirici',icon:'🐷'},{name:'Güçlü kartal',icon:'🦅'}];
 function birdKeyCost(i){return 4+Math.floor((i-3)*1.15)}
 function isBirdUnlocked(i){return unlockedBirds.includes(i)}
 function saveGameMeta(){localStorage.setItem('abg_unlocked_birds',JSON.stringify(unlockedBirds));localStorage.setItem('abg_spells',String(spellCount))}
@@ -288,11 +299,15 @@ function useBirdPower(){
  const skill=document.getElementById('birdSkill');skill.textContent='✓ '+d.ability;skill.classList.add('skillReady');setTimeout(()=>{skill.textContent='⚡ KUŞ YETENEĞİ';skill.classList.remove('skillReady')},1100);return true;
 }
 function castSpell(){
+ if(arenaMode){alert('Arena düellosunda büyüler kapalı.');return;}
  if(spellCount<=0){alert('Büyü kartın kalmadı. Bölüm kazanarak yeni kart topla.');return;}
  spellCount--;localStorage.setItem('abg_spells',String(spellCount));
- if(selectedSpell===0){pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp-=2;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});burst(W*.72,H*.4,'#f7d45b');}
- else if(selectedSpell===1){blocks.forEach(k=>{k.hp-=2;k.hit=true;if(k.hp<=0)k.dead=true;});pigs.forEach(p=>{if(p.alive&&p.boss)p.hp-=1;});burst(W*.7,H*.52,'#9ce8ff');}
- else{pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp-=3;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});blocks.forEach(k=>{k.hp-=1;k.hit=true;if(k.hp<=0)k.dead=true;});burst(W*.72,H*.5,'#ffe96a');}
+ const alive=pigs.filter(p=>p.alive);
+ if(selectedSpell===0){for(let n=0;n<5;n++){const x=rand(W*.48,W*.92),y=rand(H*.12,H*.48);burst(x,y,'#f7d45b');blocks.forEach(k=>{if(Math.hypot(k.x-x,k.y-y)<100){k.hp-=3;k.hit=true;k.vy=-4;if(k.hp<=0)k.dead=true;}});pigs.forEach(p=>{if(p.alive&&Math.hypot(p.x-x,p.y-y)<85){if(p.boss){p.hp=(p.hp||10)-2;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});}}
+ else if(selectedSpell===1){blocks.forEach(k=>{k.iced=true;k.hp-=2;k.hit=true;if(k.hp<=0)k.dead=true;});burst(W*.7,H*.52,'#9ce8ff');}
+ else if(selectedSpell===2){const target=alive[Math.floor(Math.random()*Math.max(1,alive.length))];if(target){const x=target.x,y=target.y;target.alive=false;score+=target.boss?1800:500;burst(x,y,'#ff7b34');blocks.forEach(k=>{if(Math.hypot(k.x-x,k.y-y)<155){k.hp-=3;k.hit=true;k.vx+=(k.x-x)*.07;if(k.hp<=0)k.dead=true;}});pigs.forEach(p=>{if(p.alive&&Math.hypot(p.x-x,p.y-y)<155){p.alive=false;score+=500;}});}}
+ else if(selectedSpell===3){pigs.forEach(p=>{if(p.alive){p.r*=1.65;p.vy=-5;p.y-=12;}});blocks.forEach(k=>{k.vx+=(k.x-W*.72)*.035;k.vy-=1.5;});burst(W*.72,H*.5,'#ff9b45');}
+ else{blocks.forEach(k=>{k.vx+=7+Math.random()*4;k.vy-=2+Math.random()*2;k.hit=true;});pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp=(p.hp||10)-3;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});burst(W*.72,H*.5,'#fff0a0');}
  feathers+=2;localStorage.setItem('abg_feathers',String(feathers));document.getElementById('castSpell').textContent='✨ '+spellDefs[selectedSpell].name+' ('+spellCount+')';
 }
 document.getElementById('birdSkill').onclick=useBirdPower;
@@ -319,8 +334,8 @@ function openFeature(which){
   document.getElementById('startCodeArena').onclick=()=>{try{const data=readArenaCode(document.getElementById('arenaCodeInput').value);startArena(playerName,data.name||'Rakip',data);}catch(_){alert('Kod okunamadı. Tam kodu yeniden yapıştır.');}};
  }else if(which==='spells'){
   title.textContent='✨ BÜYÜLER & ŞAPKALAR';
-  const cards=[['🦆','Altın ördek','Normal domuzları temizler; patrona hasar verir.'],['❄️','Buz fırtınası','Yapıları çatlatır ve patronu yavaşlatır.'],['⚡','Yıldırım','Domuzlara ve kuleye ağır darbe vurur.']];
-  body.innerHTML='<div class="featureStats">✨ '+spellCount+' büyü kartı　🎩 '+hatInventory.length+' şapka</div><div class="featureGrid">'+cards.map((c,i)=>'<section class="featurePanel"><h3>'+c[0]+' '+c[1]+'</h3><p>'+c[2]+'</p><button class="featureAction" data-spell="'+i+'">'+(selectedSpell===i?'SEÇİLİ':'BU BÜYÜYÜ SEÇ')+'</button></section>').join('')+'</div><div class="featureStats"><button class="featureAction" id="buyHat">🎁 ŞAPKA SANDIĞI · 3 🗝️</button></div>';
+  const cards=[['🦆','Altın ördek','Gökten düşer; kuleleri devirir ve domuzları ezer.'],['❄️','Buz fırtınası','Yapıları kırılgan buz bloklarına dönüştürür.'],['🌶️','Acı biber','Bir domuzu patlatır, çevresine hasar verir.'],['🐷','Domuz şişirici','Domuzları büyütür; çevresindeki yapıları savurur.'],['🦅','Güçlü kartal','Güçlü rüzgârla yapıları sağa savurur.']];
+  body.innerHTML='<div class="featureStats">✨ '+spellCount+' büyü kartı　🎩 '+hatInventory.length+' şapka</div><div class="spellGrid">'+cards.map((c,i)=>'<section class="featurePanel"><h3>'+c[0]+' '+c[1]+'</h3><p>'+c[2]+'</p><button class="featureAction" data-spell="'+i+'">'+(selectedSpell===i?'SEÇİLİ':'BU BÜYÜYÜ SEÇ')+'</button></section>').join('')+'</div><div class="featureStats"><button class="featureAction" id="buyHat">🎁 ŞAPKA SANDIĞI · 3 🗝️</button></div>';
   body.querySelectorAll('[data-spell]').forEach(btn=>btn.onclick=()=>{selectedSpell=Number(btn.dataset.spell);localStorage.setItem('abg_selected_spell',String(selectedSpell));renderFlock();openFeature('spells');});
   document.getElementById('buyHat').onclick=()=>{if(keys<3){alert('Şapka sandığı için 3 anahtar gerekiyor.');return;}keys-=3;hatInventory.push(hatNames[Math.floor(Math.random()*hatNames.length)]);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();openFeature('spells');};
  }else{
@@ -496,6 +511,23 @@ document.getElementById('next').onclick=function(){
 };
 const abgMenu2=renderMenu;
 renderMenu=function(){abgMenu2();const d=document.getElementById('dailyTasks');if(d)d.innerHTML+='<p>🖤 Siyah inci: '+abgPearls2+'</p><p>🎩 Şapkalar: '+abgHats2.length+'/8</p>';};
+
+
+function refreshSkillButton(){
+ const b=birds.find(v=>v.live&&!v.ready&&!v.specialUsed),el=document.getElementById('birdSkill');if(!el)return;
+ el.disabled=!b||arenaMode;
+ if(arenaMode)el.textContent='⚔️ ARENA';
+ else if(b)el.textContent='⚡ '+birdDefs[b.flockIndex||0].ability.toLocaleUpperCase('tr-TR');
+ else el.textContent='⚡ KUŞ YETENEĞİ';
+}
+const oldFireForSkill=fire;
+fire=function(){oldFireForSkill();refreshSkillButton();};
+const oldUseBirdPower=useBirdPower;
+useBirdPower=function(){const ok=oldUseBirdPower();refreshSkillButton();return ok;};
+document.getElementById('birdSkill').onclick=(e)=>{e.preventDefault();e.stopPropagation();if(arenaMode)return;const ok=useBirdPower();if(!ok&&!birds.some(v=>v.live&&!v.ready))alert('Önce bir kuşu sapanla fırlat. Kuş havadayken yetenek düğmesine bas!');};
+document.getElementById('birdSkill').addEventListener('pointerdown',e=>e.stopPropagation());
+const oldResetForSkill=reset;reset=function(v){oldResetForSkill(v);refreshSkillButton();};
+const oldUpdateForSkill=update;update=function(dt){oldUpdateForSkill(dt);refreshSkillButton();};
 
 function loop(t){update(t-last||16);last=t;draw();requestAnimationFrame(loop)}resize();requestAnimationFrame(loop);
 })();
