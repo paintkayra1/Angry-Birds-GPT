@@ -39,6 +39,88 @@
 #gameHudExtras{z-index:6}#panel{z-index:7;backdrop-filter:blur(5px)}#panel>div{border:3px solid #fff;background:linear-gradient(145deg,#fff6da,#f3d18d);box-shadow:0 8px 0 #95683c,0 18px 35px #10243b99}
 @media(max-width:650px){#mainMenu{padding:9px}.menuGrid{grid-template-columns:1fr;gap:10px}.menuCard{padding:13px}.menuCard#flockCard{grid-column:auto}.levelMap{grid-template-columns:repeat(4,1fr)}.birdPortrait{width:90px;height:90px}.menuTop{justify-content:space-between}.menuLogo{font-size:22px}.menuTop button{padding:8px;font-size:12px}}
 @media(orientation:landscape) and (max-height:500px){#mainMenu{padding:7px 12px}.menuGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:7px auto;max-height:calc(100vh - 132px);overflow:hidden}.menuCard{padding:8px}.menuCard#flockCard{grid-column:span 2;min-height:130px}.menuLogo{font-size:23px}.menuName{padding:6px;margin:4px auto}.menuFooter{margin:6px auto}.menuCard p{font-size:11px;margin:3px 0}.birdPortrait{width:78px;height:78px}}
+
+/* Full-screen compact main menu: no page scrolling on phones. */
+#mainMenu{display:none;flex-direction:column;gap:5px;height:100dvh;width:100vw;min-height:0;overflow:hidden;overscroll-behavior:none;padding:8px 12px 7px}
+#mainMenu .menuTop{width:min(1120px,100%);margin:0 auto;min-height:34px;flex:0 0 auto}
+#mainMenu .menuName{margin:0 auto;padding:6px 13px;flex:0 0 auto}
+#mainMenu .menuGrid{width:min(1120px,100%);flex:1 1 0;min-height:0;margin:0 auto;display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:minmax(0,1fr);gap:10px;overflow:hidden}
+#mainMenu .menuGrid>.menuCard:nth-of-type(n+3){display:none}
+#mainMenu .menuCard{min-width:0;min-height:0;overflow:hidden;padding:12px;border-radius:19px}
+#mainMenu #flockCard{grid-column:auto;min-height:0}
+#mainMenu .menuFooter{flex:0 0 auto;margin:0 auto;gap:8px}
+#mainMenu .menuSmall:last-child{flex:0 0 auto;text-align:center;margin:0 auto;font-size:10px}
+#mainMenu .levelMap{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+#mainMenu .levelBtn{min-height:30px;padding:3px 2px;font-size:12px;border-radius:10px}
+#mainMenu .birdPortrait{width:clamp(62px,11vh,100px);height:clamp(62px,11vh,100px)}
+#mainMenu .flockRow{margin:3px auto;gap:6px}
+#mainMenu .birdInfo{min-width:100px}
+#mainMenu .birdInfo strong{font-size:17px}
+#mainMenu .birdInfo small{font-size:10px;margin:2px 0}
+#mainMenu .flockArrow{width:34px;height:34px;flex:0 0 34px}
+#quickActions{width:min(1120px,100%);flex:0 0 auto;margin:0 auto;display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
+#quickActions button{flex:1;min-width:0;border:1px solid #fff9;border-radius:11px;padding:7px 5px;background:linear-gradient(#fff0a0,#ffba36);color:#563500;font-weight:1000;font-size:clamp(10px,1.5vw,13px);box-shadow:0 3px 0 #a86c25}
+#gameHudExtras{top:56px;left:9px;right:9px;display:none;flex-wrap:wrap;gap:6px}
+#gameHudExtras button{padding:8px 10px;font-size:12px;border-radius:11px}
+#hud{gap:7px;flex-wrap:wrap}
+.featureModal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:12px;background:#061b31d9;backdrop-filter:blur(8px)}
+.featureDialog{width:min(900px,96vw);height:min(620px,92dvh);display:flex;flex-direction:column;overflow:hidden;border:2px solid #fff9;border-radius:23px;background:linear-gradient(145deg,#fff8e4,#f2d293);color:#51341e;box-shadow:0 12px 0 #8e6038,0 24px 60px #071b2ccc}
+.featureHead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(120deg,#184f78,#287fa9);color:#fff;flex:0 0 auto}
+.featureHead h2{margin:0;font-size:clamp(17px,3vw,25px)}
+.featureHead button{border:0;border-radius:10px;padding:7px 12px;background:#ffcf42;color:#543500;font-weight:1000}
+#featureBody{flex:1;min-height:0;overflow:hidden;padding:12px}
+.collectionGrid{height:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+.collectionItem{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;border:1px solid #c19a63;border-radius:14px;background:linear-gradient(#fff8e7,#f5d79f);text-align:center}
+.collectionOrb{width:clamp(34px,7vw,62px);height:clamp(34px,7vw,62px);display:grid;place-items:center;border:3px solid #fff;border-radius:50%;font-size:22px;box-shadow:0 4px 0 #a67c49}
+.collectionItem strong{font-size:clamp(10px,1.5vw,13px)}
+.collectionItem small{font-size:10px;font-weight:800;opacity:.75}
+.collectionItem button,.featureAction{border:0;border-radius:9px;padding:6px 9px;background:linear-gradient(#ffe987,#f0a929);color:#543400;font-size:11px;font-weight:1000}
+.featureStats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-weight:1000;padding:7px}
+.featureGrid{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.featurePanel{padding:13px;border:1px solid #c4a16f;border-radius:15px;background:#fff4d9;min-width:0}
+.featurePanel h3{margin:0 0 8px}
+.featurePanel p{margin:5px 0;font-size:13px;line-height:1.35}
+.featurePanel input,.featurePanel textarea{width:100%;margin:4px 0 8px;padding:9px;border:2px solid #d1b17c;border-radius:9px;background:#fffdf5;color:#432b1b;font:700 14px system-ui}
+.featurePanel textarea{height:70px;resize:none}
+.featurePanel button{margin:4px 4px 0 0}
+.featureForm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.featureForm label{font-weight:900;font-size:12px}
+.featureNote{font-size:11px!important;opacity:.75}
+#shareBattle{display:none;margin-top:8px}
+@media(orientation:landscape) and (max-height:600px){
+ #mainMenu{padding:5px 9px;gap:4px}
+ #mainMenu .menuTop{min-height:28px}
+ #mainMenu .menuTop button{padding:6px 9px;font-size:11px}
+ #mainMenu .menuLogo{font-size:clamp(17px,2.7vw,25px);margin:0}
+ #mainMenu .menuName{padding:4px 9px;font-size:12px}
+ #mainMenu .menuGrid{gap:7px}
+ #mainMenu .menuCard{padding:8px}
+ #mainMenu .menuCard h3{font-size:14px;margin-bottom:3px}
+ #mainMenu .menuCard p{font-size:10px;margin:2px 0}
+ #mainMenu .birdPortrait{width:68px;height:68px}
+ #mainMenu .birdShowcase{gap:5px}
+ #mainMenu .flockArrow{width:29px;height:29px;flex-basis:29px}
+ #mainMenu .menuFooter button{padding:7px 11px;font-size:12px}
+ #quickActions button{padding:5px 3px;font-size:10px}
+ #mainMenu .menuSmall:last-child{font-size:9px}
+ #gameHudExtras{top:48px;left:7px;right:7px;gap:4px}
+ #gameHudExtras button{padding:6px 8px;font-size:10px}
+ .featureDialog{height:94dvh}
+ #featureBody{padding:7px}
+ .collectionGrid{gap:5px}
+ .collectionItem{padding:3px}
+ .collectionOrb{width:38px;height:38px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #mainMenu .menuGrid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+ #mainMenu .levelMap{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #mainMenu .menuCard:nth-of-type(n+3){display:none}
+ #quickActions{flex-wrap:wrap}
+ #quickActions button{flex:1 1 40%}
+ .collectionGrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+ .featureGrid{grid-template-columns:1fr;overflow:auto}
+}
+
 </style></head><body><canvas id="game"></canvas>
 <div id="mainMenu">
  <div class="menuTop"><button id="renamePlayer">✏️ İsim değiştir</button><div class="menuLogo">🐦 ANGRY BIRDS GPT</div><button id="musicToggle">♫ Müzik: Açık</button></div>
@@ -51,17 +133,19 @@
   <section class="menuCard"><h3>🗝️ Anahtarlar ve güçler</h3><p>Her bölümde sınırlı anahtar kullan. Anahtar; bir engeli zayıflatır.</p><button id="keyInfo">Anahtarları göster</button></section>
  </div>
  <div class="menuFooter"><button id="menuPlay">▶ BÖLÜME BAŞLA</button><button id="menuReset">↻ Bölümü sıfırla</button></div>
+ <div id="quickActions"><button data-feature="collection">🐦 KUŞ KOLEKSİYONU</button><button data-feature="arena">⚔️ ARENA / DÜELLO</button><button data-feature="spells">✨ BÜYÜLER & ŞAPKALAR</button><button data-feature="extras">🎁 GÖREVLER</button></div>
  <div class="menuSmall">İlerleme bu cihazda saklanır. İnternet gerekmez.</div>
 </div>
-<div id="gameHudExtras"><button id="useKey">🗝️ Anahtar kullan (<span id="keysHud">3</span>)</button><button id="backMenu">☰ Menü</button></div>
-<div id="startScreen"><div class="coverCard"><svg class="coverArt" viewBox="0 0 640 330" role="img" aria-label="Kırmızı kuş sapanla domuz kulesine uçuyor"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4db8ed"/><stop offset="1" stop-color="#d5f5ff"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e9a34d"/><stop offset="1" stop-color="#98552c"/></linearGradient></defs><rect width="640" height="330" rx="24" fill="url(#sky)"/><circle cx="540" cy="54" r="27" fill="#fff3a4"/><path d="M0 255 Q120 210 235 260 T470 250 T640 245 V330 H0" fill="#72c75b"/><path d="M0 290 Q170 265 330 300 T640 285 V330 H0" fill="#3f9d4a"/><g fill="#fff" opacity=".85"><ellipse cx="95" cy="65" rx="45" ry="15"/><ellipse cx="130" cy="60" rx="32" ry="20"/><ellipse cx="450" cy="92" rx="48" ry="15"/></g><g stroke="#754327" stroke-width="7" stroke-linejoin="round"><path d="M430 245 V132 H470 V245 M540 245 V132 H580 V245" fill="url(#wood)"/><path d="M410 135 H600 V155 H410Z" fill="url(#wood)"/><path d="M420 205 H590 V225 H420Z" fill="url(#wood)"/><path d="M450 95 H565 V115 H450Z" fill="#b9c4ca"/><path d="M465 115 L465 132 M550 115 L550 132" fill="none"/></g><g transform="translate(510 185)"><ellipse cx="0" cy="0" rx="35" ry="30" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="-22" cy="-24" rx="12" ry="16" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="22" cy="-24" rx="12" ry="16" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="-11" cy="-5" rx="7" ry="9" fill="white"/><ellipse cx="12" cy="-5" rx="7" ry="9" fill="white"/><circle cx="-10" cy="-4" r="3"/><circle cx="13" cy="-4" r="3"/><ellipse cx="0" cy="13" rx="17" ry="10" fill="#b8e77e"/><circle cx="-8" cy="13" r="3" fill="#396d2c"/><circle cx="8" cy="13" r="3" fill="#396d2c"/></g><g transform="translate(220 180)"><path d="M-52 72 Q-70 15 -30 -40 Q0 -78 46 -48 Q88 -18 70 42 Q50 92 -10 90Z" fill="#e83e35" stroke="#8f251e" stroke-width="5"/><path d="M-22 -51 Q-5 -96 22 -78 Q32 -68 23 -45" fill="#c92d28"/><ellipse cx="12" cy="24" rx="48" ry="39" fill="#fff0d7"/><path d="M-4 -8 Q18 -29 42 -6" stroke="#311d19" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="28" cy="3" rx="12" ry="16" fill="white"/><circle cx="32" cy="4" r="5"/><path d="M58 24 L104 38 L58 52Z" fill="#ffbf37" stroke="#a96819" stroke-width="4"/></g><path d="M95 268 Q125 205 154 174 M95 268 Q123 276 150 245" fill="none" stroke="#754327" stroke-width="14" stroke-linecap="round"/><path d="M147 175 Q180 154 202 153" fill="none" stroke="#d9a16b" stroke-width="6"/><g fill="#fff" opacity=".9"><path d="M286 105 l38 -12 -20 28Z"/><path d="M345 145 l42 -15 -23 29Z"/></g><g fill="#d5dce0" stroke="#87949d" stroke-width="3"><path d="M390 255 l28 -28 22 30 -26 22Z"/><path d="M585 250 l20 -26 23 22 -20 25Z"/></g></svg><h1>KUŞLAR HAZIR MI?</h1><p>Sapanı ger, hedef al ve domuz kulesini yık!</p><button id="playGame">OYNA</button></div></div><div id="hud"><span>🐦 ANGRY BIRDS GPT</span><span id="stats">Bölüm 1 · ⭐ 0</span><button id="restart">↻</button></div><div id="panel"><div><h1 id="panelTitle">Harika!</h1><p id="panelText"></p><button id="next">Devam et</button></div></div>
+<div id="gameHudExtras"><button id="useKey">🗝️ Anahtar (<span id="keysHud">3</span>)</button><button id="birdSkill">⚡ KUŞ YETENEĞİ</button><button id="castSpell">✨ BÜYÜ (<span id="spellCountHud">3</span>)</button><button id="backMenu">☰ Menü</button></div>
+<div id="startScreen"><div class="coverCard"><svg class="coverArt" viewBox="0 0 640 330" role="img" aria-label="Kırmızı kuş sapanla domuz kulesine uçuyor"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4db8ed"/><stop offset="1" stop-color="#d5f5ff"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e9a34d"/><stop offset="1" stop-color="#98552c"/></linearGradient></defs><rect width="640" height="330" rx="24" fill="url(#sky)"/><circle cx="540" cy="54" r="27" fill="#fff3a4"/><path d="M0 255 Q120 210 235 260 T470 250 T640 245 V330 H0" fill="#72c75b"/><path d="M0 290 Q170 265 330 300 T640 285 V330 H0" fill="#3f9d4a"/><g fill="#fff" opacity=".85"><ellipse cx="95" cy="65" rx="45" ry="15"/><ellipse cx="130" cy="60" rx="32" ry="20"/><ellipse cx="450" cy="92" rx="48" ry="15"/></g><g stroke="#754327" stroke-width="7" stroke-linejoin="round"><path d="M430 245 V132 H470 V245 M540 245 V132 H580 V245" fill="url(#wood)"/><path d="M410 135 H600 V155 H410Z" fill="url(#wood)"/><path d="M420 205 H590 V225 H420Z" fill="url(#wood)"/><path d="M450 95 H565 V115 H450Z" fill="#b9c4ca"/><path d="M465 115 L465 132 M550 115 L550 132" fill="none"/></g><g transform="translate(510 185)"><ellipse cx="0" cy="0" rx="35" ry="30" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="-22" cy="-24" rx="12" ry="16" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="22" cy="-24" rx="12" ry="16" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="-11" cy="-5" rx="7" ry="9" fill="white"/><ellipse cx="12" cy="-5" rx="7" ry="9" fill="white"/><circle cx="-10" cy="-4" r="3"/><circle cx="13" cy="-4" r="3"/><ellipse cx="0" cy="13" rx="17" ry="10" fill="#b8e77e"/><circle cx="-8" cy="13" r="3" fill="#396d2c"/><circle cx="8" cy="13" r="3" fill="#396d2c"/></g><g transform="translate(220 180)"><path d="M-52 72 Q-70 15 -30 -40 Q0 -78 46 -48 Q88 -18 70 42 Q50 92 -10 90Z" fill="#e83e35" stroke="#8f251e" stroke-width="5"/><path d="M-22 -51 Q-5 -96 22 -78 Q32 -68 23 -45" fill="#c92d28"/><ellipse cx="12" cy="24" rx="48" ry="39" fill="#fff0d7"/><path d="M-4 -8 Q18 -29 42 -6" stroke="#311d19" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="28" cy="3" rx="12" ry="16" fill="white"/><circle cx="32" cy="4" r="5"/><path d="M58 24 L104 38 L58 52Z" fill="#ffbf37" stroke="#a96819" stroke-width="4"/></g><path d="M95 268 Q125 205 154 174 M95 268 Q123 276 150 245" fill="none" stroke="#754327" stroke-width="14" stroke-linecap="round"/><path d="M147 175 Q180 154 202 153" fill="none" stroke="#d9a16b" stroke-width="6"/><g fill="#fff" opacity=".9"><path d="M286 105 l38 -12 -20 28Z"/><path d="M345 145 l42 -15 -23 29Z"/></g><g fill="#d5dce0" stroke="#87949d" stroke-width="3"><path d="M390 255 l28 -28 22 30 -26 22Z"/><path d="M585 250 l20 -26 23 22 -20 25Z"/></g></svg><h1>KUŞLAR HAZIR MI?</h1><p>Sapanı ger, hedef al ve domuz kulesini yık!</p><button id="playGame">OYNA</button></div></div><div id="hud"><span>🐦 ANGRY BIRDS GPT</span><span id="stats">Bölüm 1 · ⭐ 0</span><span id="arenaBadge"></span><button id="restart">↻</button></div><div id="panel"><div><h1 id="panelTitle">Harika!</h1><p id="panelText"></p><button id="next">Devam et</button><button id="shareBattle">📨 DÜELLO KODUNU PAYLAŞ</button></div></div>
+<div id="featureModal" class="featureModal"><div class="featureDialog"><div class="featureHead"><h2 id="featureTitle">OYUN</h2><button id="featureClose">✕ KAPAT</button></div><div id="featureBody"></div></div></div>
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),stats=document.getElementById('stats'),panel=document.getElementById('panel');
 let W=innerWidth,H=innerHeight,dpr=1,ground=0,level=1,stage=1,score=0,birds=[],blocks=[],pigs=[],particles=[],active=null,drag=false,aim={x:0,y:0},shots=0,won=false,lost=false,last=0;
 const rand=(a,b)=>a+Math.random()*(b-a);
 function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ground=H*.84;reset(false)}addEventListener('resize',resize);
-function reset(newLevel=false){if(newLevel)level++;blocks=[];pigs=[];particles=[];birds=Array.from({length:3},(_,i)=>{let idx=(selectedBird+i)%3;return{x:W*(.15-i*.055),y:ground-70+i*12,r:19-i,c:birdDefs[idx].color,vx:0,vy:0,live:true,ready:true,flockIndex:idx,power:birdDefs[idx].base+((birdLevels[idx]||1)-1)*4}});shots=0;won=false;lost=false;active=null;drag=false;birds[0].x=W*.15;birds[0].y=ground-112;
+function reset(newLevel=false){if(newLevel)level++;blocks=[];pigs=[];particles=[];birds=Array.from({length:5},(_,i)=>{let idx=(selectedBird+i)%birdDefs.length;return{x:W*(.15-i*.055),y:ground-70+i*12,r:19-i,c:birdDefs[idx].color,vx:0,vy:0,live:true,ready:true,flockIndex:idx,type:idx,specialUsed:false,power:birdDefs[idx].base+((birdLevels[idx]||1)-1)*4}});shots=0;won=false;lost=false;active=null;drag=false;birds[0].x=W*.15;birds[0].y=ground-112;
 const baseX=W*.66,scale=Math.min(1,(H/700));let floors=(level%3===0?3:2)+(stage===3?1:0);
 for(let row=0;row<floors;row++){let y=ground-35-row*72*scale;for(let col=0;col<2+(level%2);col++){blocks.push({x:baseX+col*57*scale,y,w:18*scale,h:68*scale,hp:1+Math.floor(level/4),type:(row+col)%3})}}
 blocks.push({x:baseX+25*scale,y:ground-35-floors*72*scale,w:90*scale,h:16*scale,hp:2,type:2});
@@ -76,13 +160,13 @@ function fire(){if(!active)return;let b=active;b.ready=false;const lv=birdLevels
 function down(e){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(!active){active=birds.find(b=>b.live&&b.ready);if(!active)return;active.x=W*.15;active.y=ground-112;active.vx=0;active.vy=0}if(Math.hypot(x-active.x,y-active.y)<65||Math.hypot(x-W*.15,y-(ground-112))<70){drag=true;aim={x,y};canvas.setPointerCapture(e.pointerId)}}
 function move(e){if(drag){const r=canvas.getBoundingClientRect();aim={x:Math.max(W*.15-85,Math.min(W*.15+8,e.clientX-r.left)),y:Math.max(ground-190,Math.min(ground-65,e.clientY-r.top))};active.x=aim.x;active.y=aim.y}}
 function up(){if(drag)fire()}canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
-function update(dt){let step=Math.min(dt/16.67,2);birds.forEach(b=>{if(!b.live||(!b.vx&&!b.vy))return;b.vy+=.42*step;b.x+=b.vx*step;b.y+=b.vy*step;b.vx*=.995;if(b.y+b.r>ground){b.y=ground-b.r;b.vy*=-.25;b.vx*=.75;if(Math.abs(b.vy)<1)b.vy=0}blocks.forEach(k=>{if(Math.abs(b.x-k.x)<b.r+k.w/2&&Math.abs(b.y-k.y)<b.r+k.h/2){k.hp-=Math.max(1,Math.floor((b.power||10)/12));burst(k.x,k.y,'#c28a55');b.vx*=.55;b.vy*=-.35;if(k.hp<=0)k.dead=true}});pigs.forEach(p=>{if(p.alive&&Math.hypot(b.x-p.x,b.y-p.y)<b.r+p.r){p.alive=false;score+=500;feathers+=1;localStorage.setItem('abg_feathers',feathers);burst(p.x,p.y,'#82d84b');b.vx*=.65}});if(b.x>W+100||b.y>H+100)b.live=false});blocks=blocks.filter(b=>!b.dead);particles.forEach(p=>{p.x+=p.vx*step;p.y+=p.vy*step;p.vy+=.15*step;p.life-=.025*step});particles=particles.filter(p=>p.life>0);
+function update(dt){let step=Math.min(dt/16.67,2);birds.forEach(b=>{if(!b.live||(!b.vx&&!b.vy))return;b.vy+=.42*step;b.x+=b.vx*step;b.y+=b.vy*step;b.vx*=.995;if(b.y+b.r>ground){b.y=ground-b.r;b.vy*=-.25;b.vx*=.75;if(Math.abs(b.vy)<1)b.vy=0}blocks.forEach(k=>{if(Math.abs(b.x-k.x)<b.r+k.w/2&&Math.abs(b.y-k.y)<b.r+k.h/2){k.hp-=Math.max(1,Math.floor((b.power||10)/12));k.hit=true;k.vx=(k.vx||0)+b.vx*.16;k.vy=(k.vy||0)-1.4;burst(k.x,k.y,'#c28a55');b.vx*=.55;b.vy*=-.35;if(k.hp<=0)k.dead=true}});pigs.forEach(p=>{if(p.alive&&Math.hypot(b.x-p.x,b.y-p.y)<b.r+p.r){let dmg=Math.max(1,Math.floor((b.power||10)/10));if(p.boss){p.hp=(p.hp||5)-dmg;if(p.hp<=0){p.alive=false;score+=1800;feathers+=6;localStorage.setItem('abg_feathers',feathers)}}else{p.alive=false;score+=500;feathers+=1;localStorage.setItem('abg_feathers',feathers)}burst(p.x,p.y,'#82d84b');b.vx*=.65}});if(b.x>W+100||b.y>H+100)b.live=false});blocks=blocks.filter(b=>!b.dead);particles.forEach(p=>{p.x+=p.vx*step;p.y+=p.vy*step;p.vy+=.15*step;p.life-=.025*step});particles=particles.filter(p=>p.life>0);
 if(!won&&pigs.every(p=>!p.alive)){won=true;score+=1000;feathers+=5;localStorage.setItem('abg_feathers',feathers);stats.textContent='Bölüm '+level+' · ⭐ '+score;showPanel(stage<3?'Aşama '+stage+' tamamlandı! 🎉':'Bölüm tamamlandı! 🎉',stage<3?'Harika atış! Sonraki kule odası açıldı.':'Üç aşamayı da bitirdin. Yeni bölüm seni bekliyor.',stage<3?'Sonraki aşama':'Sonraki bölüm')}
 else if(!lost&&birds.every(b=>!b.live)&&!active&&!won){lost=true;showPanel('Tekrar dene!','Domuzlar hâlâ ayakta. Bir kez daha dene!','Yeniden başla')}
 }
 function showPanel(t,m,btn){document.getElementById('panelTitle').textContent=t;document.getElementById('panelText').textContent=m;document.getElementById('next').textContent=btn;panel.style.display='flex'}
 
-let selectedBird=0,feathers=Number(localStorage.getItem('abg_feathers')||0),birdLevels=JSON.parse(localStorage.getItem('abg_bird_levels')||'[1,1,1]');const birdDefs=[{name:'Kırmızı',base:10,color:'#e83d32'},{name:'Chuck',base:11,color:'#f3c83d'},{name:'Mavi',base:9,color:'#4c9ce8'}];
+let selectedBird=0,feathers=Number(localStorage.getItem('abg_feathers')||0),birdLevels=JSON.parse(localStorage.getItem('abg_bird_levels')||'[1,1,1]');const birdDefs=[{name:'Kırmızı',base:10,color:'#e84135',kind:'rage',ability:'Öfke dalgası'},{name:'Chuck',base:11,color:'#f5c83d',kind:'speed',ability:'Şimşek hızı'},{name:'Mavi Üçlü',base:9,color:'#4c9ce8',kind:'triple',ability:'Üçlü saldırı'},{name:'Matilda',base:12,color:'#f5f0df',kind:'egg',ability:'Yumurta bombası'},{name:'Bomba',base:13,color:'#36363d',kind:'bomb',ability:'Kara patlama'},{name:'Hal',base:10,color:'#55b95c',kind:'boomerang',ability:'Geri dönüş'},{name:'Terence',base:16,color:'#a93b34',kind:'heavy',ability:'Dev darbe'},{name:'Stella',base:11,color:'#f4a7d5',kind:'bubble',ability:'Baloncuk tuzağı'},{name:'Bubbles',base:12,color:'#ed8b36',kind:'inflate',ability:'Şişirici darbe'},{name:'Silver',base:13,color:'#c8d2dc',kind:'dive',ability:'Hava dalışı'},{name:'Melody',base:14,color:'#8b68cf',kind:'echo',ability:'Ses patlaması'},{name:'Leonard',base:13,color:'#70a957',kind:'slime',ability:'Sümük sıçraması'}];
 let selectedLevel=1,unlockedLevel=Number(localStorage.getItem('abg_unlocked')||1),playerName=localStorage.getItem('abg_name')||'paintkayra',keys=Number(localStorage.getItem('abg_keys')||3),wins=Number(localStorage.getItem('abg_wins')||0),musicOn=localStorage.getItem('abg_music')!=='off',audioCtx=null,musicTimer=null,eagleMode=false;
 const menu=document.getElementById('mainMenu');
 function todayKey(){return new Date().toISOString().slice(0,10)}
@@ -116,6 +200,223 @@ document.getElementById('menuReset').onclick=()=>{level=selectedLevel;closeMenu(
 document.getElementById('next').onclick=()=>{if(won&&stage<3){stage++;reset(false);return}if(won){stage=1;wins++;localStorage.setItem('abg_wins',wins);unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false}keys=Math.min(9,keys+1);localStorage.setItem('abg_keys',keys);selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false);openMenu()}else{reset(false);openMenu()}};
 
 document.getElementById('restart').onclick=()=>reset(false);addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')reset(false)});
+
+let unlockedBirds=[];try{unlockedBirds=JSON.parse(localStorage.getItem('abg_unlocked_birds')||'[0,1,2]')}catch(_){unlockedBirds=[0,1,2]}
+if(!Array.isArray(unlockedBirds)||!unlockedBirds.length)unlockedBirds=[0,1,2];
+let spellCount=Number(localStorage.getItem('abg_spells')||3),selectedSpell=0;
+const spellDefs=[{name:'Altın ördek',icon:'🦆'},{name:'Buz fırtınası',icon:'❄️'},{name:'Yıldırım',icon:'⚡'}];
+function birdKeyCost(i){return 4+Math.floor((i-3)*1.15)}
+function isBirdUnlocked(i){return unlockedBirds.includes(i)}
+function saveGameMeta(){localStorage.setItem('abg_unlocked_birds',JSON.stringify(unlockedBirds));localStorage.setItem('abg_spells',String(spellCount))}
+renderFlock=function(){
+ const d=birdDefs[selectedBird],open=isBirdUnlocked(selectedBird),lv=birdLevels[selectedBird]||1,cost=lv*5;
+ document.getElementById('birdName').textContent=open?d.name:'🔒 '+d.name;
+ document.getElementById('birdLevel').textContent=open?lv:'—';
+ document.getElementById('birdPower').textContent=open?d.base+(lv-1)*4:'?';
+ document.getElementById('featherCount').textContent=feathers;
+ document.getElementById('flockPower').textContent=unlockedBirds.reduce((n,i)=>n+birdDefs[i].base+((birdLevels[i]||1)-1)*4,0);
+ document.getElementById('featherFill').style.width=open?Math.min(100,feathers/cost*100)+'%':'0%';
+ const up=document.getElementById('upgradeBird');
+ if(!open){up.textContent='KİLİDİ AÇ · '+birdKeyCost(selectedBird)+' 🗝️';up.disabled=keys<birdKeyCost(selectedBird);document.getElementById('birdHint').textContent='Özel yetenek: '+d.ability+'. Anahtarla sürüne kat.';}
+ else{up.textContent=lv>=15?'EN YÜKSEK SEVİYE':'GÜÇLENDİR · '+cost+' 🪶';up.disabled=lv>=15||feathers<cost;document.getElementById('birdHint').textContent=d.ability+' · '+(feathers<cost?(cost-feathers)+' tüy daha gerekiyor.':'Kuşunu güçlendirmeye hazırsın!');}
+ const svg=document.getElementById('birdPortrait');svg.classList.remove('cardLevelUp');void svg.offsetWidth;svg.classList.add('cardLevelUp');
+ svg.innerHTML='<defs><radialGradient id="pgrad" cx="30%" cy="22%"><stop stop-color="#ffffff"/><stop offset=".28" stop-color="'+d.color+'"/><stop offset="1" stop-color="#332b38"/></radialGradient></defs><ellipse cx="70" cy="121" rx="39" ry="8" fill="#563b28" opacity=".2"/><path d="M31 83 Q8 61 20 40 Q42 43 51 68 M108 83 Q132 61 120 40 Q98 43 89 68" fill="'+d.color+'" stroke="#55342e" stroke-width="4"/><path d="M27 79 Q17 30 53 16 Q88 -2 116 36 Q136 75 106 108 Q72 134 39 108Z" fill="url(#pgrad)" stroke="#57372f" stroke-width="5"/><path d="M46 28 Q32 3 54 7 Q67 9 69 29 M72 25 Q88 -1 101 13 Q104 23 88 36" fill="'+d.color+'" stroke="#57372f" stroke-width="4"/><ellipse cx="73" cy="89" rx="31" ry="24" fill="#fff1dc"/><path d="M48 50 Q62 38 79 50" fill="none" stroke="#35231f" stroke-width="8"/><ellipse cx="78" cy="58" rx="12" ry="15" fill="#fff"/><circle cx="82" cy="59" r="5" fill="#211b1a"/><path d="M91 73 L128 84 L92 98Z" fill="#ffc139" stroke="#91551e" stroke-width="4"/>';
+ document.getElementById('flockCard').dataset.tier=String(Math.min(4,1+Math.floor((lv-1)/4)));
+ document.getElementById('keyCount').textContent=keys;document.getElementById('keysHud').textContent=keys;
+ document.getElementById('castSpell').textContent='✨ '+spellDefs[selectedSpell].name+' ('+spellCount+')';
+};
+document.getElementById('birdPrev').onclick=()=>{selectedBird=(selectedBird+birdDefs.length-1)%birdDefs.length;renderFlock()};
+document.getElementById('birdNext').onclick=()=>{selectedBird=(selectedBird+1)%birdDefs.length;renderFlock()};
+document.getElementById('upgradeBird').onclick=()=>{
+ if(!isBirdUnlocked(selectedBird)){const c=birdKeyCost(selectedBird);if(keys<c)return;keys-=c;unlockedBirds.push(selectedBird);localStorage.setItem('abg_keys',String(keys));saveGameMeta();renderFlock();featherBurst();return;}
+ const lv=birdLevels[selectedBird]||1,c=lv*5;if(lv>=15||feathers<c)return;feathers-=c;birdLevels[selectedBird]=lv+1;localStorage.setItem('abg_feathers',String(feathers));localStorage.setItem('abg_bird_levels',JSON.stringify(birdLevels));renderFlock();featherBurst();
+};
+const resetBeforeBoss=reset;
+reset=function(increment){resetBeforeBoss(increment);blocks.forEach(k=>{k.vx=0;k.vy=0;k.hit=false;});if(level%5===0||stage===3){const p=pigs[pigs.length-1];if(p){p.boss=true;p.r*=1.4;p.hp=4+Math.floor(level/3);p.maxHp=p.hp;}}};
+const drawPigBeforeBoss=drawPig;
+drawPig=function(p){drawPigBeforeBoss(p);if(p.boss){ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#f2c34e';ctx.strokeStyle='#805526';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-p.r*.8,-p.r*.62);ctx.lineTo(-p.r*.55,-p.r*1.28);ctx.lineTo(-p.r*.12,-p.r*.87);ctx.lineTo(p.r*.22,-p.r*1.35);ctx.lineTo(p.r*.48,-p.r*.8);ctx.lineTo(p.r*.83,-p.r*.58);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#813b2b';ctx.fillRect(-p.r,-p.r*1.62,p.r*2,5);ctx.fillStyle='#f8e2a0';ctx.fillRect(-p.r,-p.r*1.62,p.r*2*Math.max(0,p.hp/p.maxHp),5);ctx.restore();}};
+const stockBirdDraw=drawBird;
+drawBird=function(b){
+ stockBirdDraw(b);const d=birdDefs[b.flockIndex||0],r=b.r;ctx.save();ctx.translate(b.x,b.y);ctx.strokeStyle='#fff9';ctx.lineWidth=Math.max(1,r*.055);ctx.lineCap='round';
+ for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-r*.83,-r*.12+i*r*.11);ctx.quadraticCurveTo(-r*1.1,-r*.3+i*r*.12,-r*1.22,-r*.48+i*r*.12);ctx.stroke();}
+ ctx.fillStyle='#fff8';ctx.beginPath();ctx.arc(r*.35,-r*.32,Math.max(1,r*.055),0,Math.PI*2);ctx.fill();
+ if(d.kind==='bomb'){ctx.fillStyle='#292a31';ctx.beginPath();ctx.roundRect(-r*.12,-r*1.18,r*.25,r*.28,4);ctx.fill();ctx.strokeStyle='#ffcf55';ctx.beginPath();ctx.moveTo(r*.02,-r*1.18);ctx.quadraticCurveTo(r*.42,-r*1.65,r*.62,-r*1.38);ctx.stroke();}
+ else if(d.kind==='triple'){ctx.fillStyle=d.color;for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(-r*.36+i*r*.34,-r*1.02,r*.14,r*.31,(i-1)*.25,0,Math.PI*2);ctx.fill();}}
+ else if(d.kind==='speed'||d.kind==='boomerang'){ctx.fillStyle=d.color;ctx.beginPath();ctx.moveTo(-r*.5,-r*.78);ctx.lineTo(-r*.18,-r*1.36);ctx.lineTo(r*.05,-r*.78);ctx.fill();}
+ if((birdLevels[b.flockIndex]||1)>=5){ctx.globalAlpha=.55;ctx.strokeStyle='#fff28b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r*1.35,-2.6,.7);ctx.stroke();}
+ ctx.restore();
+};
+function useBirdPower(){
+ const b=birds.find(v=>v.live&&!v.ready&&!v.specialUsed);if(!b){alert('Önce bir kuş fırlat.');return;}
+ const d=birdDefs[b.flockIndex||0];b.specialUsed=true;
+ if(d.kind==='speed'){b.vx*=1.9;b.vy*=1.2;burst(b.x,b.y,'#ffe36b');}
+ else if(d.kind==='boomerang'){b.vx=-Math.abs(b.vx)*1.35;b.vy-=5;burst(b.x,b.y,'#8de7c6');}
+ else if(d.kind==='triple'){for(let j=0;j<2;j++)birds.push({x:b.x,y:b.y+(j?8:-8),r:13,c:d.color,vx:b.vx*.9,vy:b.vy+(j?-2:2),live:true,ready:false,flockIndex:b.flockIndex,type:b.flockIndex,power:b.power*.7,specialUsed:true});burst(b.x,b.y,'#8bd6ff');}
+ else{
+  const radius=d.kind==='heavy'?155:(d.kind==='bomb'?135:105),damage=d.kind==='heavy'?5:3;
+  blocks.forEach(k=>{if(Math.hypot(k.x-b.x,k.y-b.y)<radius){k.hp-=damage;k.hit=true;k.vx=(k.vx||0)+(k.x-b.x)*.025;if(k.hp<=0)k.dead=true;}});
+  pigs.forEach(p=>{if(p.alive&&Math.hypot(p.x-b.x,p.y-b.y)<radius+p.r){if(p.boss){p.hp-=damage;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive){score+=p.boss?1800:500;feathers+=p.boss?6:1;}}});
+  localStorage.setItem('abg_feathers',String(feathers));burst(b.x,b.y,d.color);
+ }
+}
+function castSpell(){
+ if(spellCount<=0){alert('Büyü kartın kalmadı. Bölüm kazanarak yeni kart topla.');return;}
+ spellCount--;localStorage.setItem('abg_spells',String(spellCount));
+ if(selectedSpell===0){pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp-=2;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});burst(W*.72,H*.4,'#f7d45b');}
+ else if(selectedSpell===1){blocks.forEach(k=>{k.hp-=2;k.hit=true;if(k.hp<=0)k.dead=true;});pigs.forEach(p=>{if(p.alive&&p.boss)p.hp-=1;});burst(W*.7,H*.52,'#9ce8ff');}
+ else{pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp-=3;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});blocks.forEach(k=>{k.hp-=1;k.hit=true;if(k.hp<=0)k.dead=true;});burst(W*.72,H*.5,'#ffe96a');}
+ feathers+=2;localStorage.setItem('abg_feathers',String(feathers));document.getElementById('castSpell').textContent='✨ '+spellDefs[selectedSpell].name+' ('+spellCount+')';
+}
+document.getElementById('birdSkill').onclick=useBirdPower;
+document.getElementById('castSpell').onclick=castSpell;
+
+
+let hatInventory=[];try{hatInventory=JSON.parse(localStorage.getItem('abg_hats')||'[]')}catch(_){hatInventory=[]}
+let arenaMode=false,arenaTurn=0,arenaNames=[],arenaScores=[0,0],arenaOpponent=null,arenaPending=false,arenaFinished=false,arenaLastCode='';
+const spellNames=['Altın ördek yağmuru','Buz fırtınası','Yıldırım'];
+const hatNames=['👑','🎩','🪖','🌟','🧢','🦋','🎓','🪶'];
+function safeGameText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveGameMeta2(){localStorage.setItem('abg_unlocked_birds',JSON.stringify(unlockedBirds));localStorage.setItem('abg_spells',String(spellCount));localStorage.setItem('abg_hats',JSON.stringify(hatInventory));}
+function openFeature(which){
+ const modal=document.getElementById('featureModal'),title=document.getElementById('featureTitle'),body=document.getElementById('featureBody');modal.style.display='flex';
+ if(which==='collection'){
+  title.textContent='🐦 KUŞ KOLEKSİYONU';
+  const cards=birdDefs.map((d,i)=>'<div class="collectionItem"><div class="collectionOrb" style="background:radial-gradient(circle at 30% 25%,#fff,'+d.color+')">'+(isBirdUnlocked(i)?'🐦':'🔒')+'</div><strong>'+safeGameText(d.name)+'</strong><small>'+safeGameText(d.ability)+'</small><button data-bird="'+i+'">'+(isBirdUnlocked(i)?(selectedBird===i?'SEÇİLİ':'KUŞU SEÇ'):'AÇ · '+birdKeyCost(i)+' 🗝️')+'</button></div>').join('');
+  body.innerHTML='<div class="featureStats">🗝️ '+keys+' anahtar　 🪶 '+feathers+' tüy　 🐦 '+unlockedBirds.length+'/12 kuş</div><div class="collectionGrid">'+cards+'</div>';
+  body.querySelectorAll('[data-bird]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.bird);if(!isBirdUnlocked(i)){const c=birdKeyCost(i);if(keys<c){alert('Bu kuş için '+c+' anahtar gerekiyor.');return;}keys-=c;unlockedBirds.push(i);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();}selectedBird=i;renderFlock();openFeature('collection');});
+ }else if(which==='arena'){
+  title.textContent='⚔️ ARENA — APK ↔ WINDOWS';
+  body.innerHTML='<div class="featureGrid"><section class="featurePanel"><h3>🏟️ Aynı cihazda düello</h3><p>İki oyuncu aynı kuleyi sırayla oynasın. Daha yüksek puanı alan kazanır.</p><div class="featureForm"><label>Oyuncu 1<input id="arenaName1" maxlength="18" value="'+safeGameText(playerName)+'"></label><label>Oyuncu 2<input id="arenaName2" maxlength="18" value="Rakip"></label></div><button class="featureAction" id="startLocalArena">DÜELLOYU BAŞLAT</button></section><section class="featurePanel"><h3>📨 Android–Windows kodlu kapışma</h3><p>Bir cihazda düello kodu oluştur, diğer cihaza gönder. Rakip kodunu buraya yapıştırıp aynı bölümü oyna.</p><textarea id="arenaCodeInput" placeholder="Rakibinin düello kodunu buraya yapıştır"></textarea><button class="featureAction" id="startCodeArena">KODLA KAPIŞ</button><p class="featureNote">Sunucusuz çalışır; kod mesajla paylaşılır. Canlı çevrim içi eşleşme değildir.</p></section></div>';
+  document.getElementById('startLocalArena').onclick=()=>startArena(document.getElementById('arenaName1').value.trim()||playerName,document.getElementById('arenaName2').value.trim()||'Rakip',null);
+  document.getElementById('startCodeArena').onclick=()=>{try{const data=readArenaCode(document.getElementById('arenaCodeInput').value);startArena(playerName,data.name||'Rakip',data);}catch(_){alert('Kod okunamadı. Tam kodu yeniden yapıştır.');}};
+ }else if(which==='spells'){
+  title.textContent='✨ BÜYÜLER & ŞAPKALAR';
+  const cards=[['🦆','Altın ördek','Normal domuzları temizler; patrona hasar verir.'],['❄️','Buz fırtınası','Yapıları çatlatır ve patronu yavaşlatır.'],['⚡','Yıldırım','Domuzlara ve kuleye ağır darbe vurur.']];
+  body.innerHTML='<div class="featureStats">✨ '+spellCount+' büyü kartı　🎩 '+hatInventory.length+' şapka</div><div class="featureGrid">'+cards.map((c,i)=>'<section class="featurePanel"><h3>'+c[0]+' '+c[1]+'</h3><p>'+c[2]+'</p><button class="featureAction" data-spell="'+i+'">'+(selectedSpell===i?'SEÇİLİ':'BU BÜYÜYÜ SEÇ')+'</button></section>').join('')+'</div><div class="featureStats"><button class="featureAction" id="buyHat">🎁 ŞAPKA SANDIĞI · 3 🗝️</button></div>';
+  body.querySelectorAll('[data-spell]').forEach(btn=>btn.onclick=()=>{selectedSpell=Number(btn.dataset.spell);localStorage.setItem('abg_selected_spell',String(selectedSpell));renderFlock();openFeature('spells');});
+  document.getElementById('buyHat').onclick=()=>{if(keys<3){alert('Şapka sandığı için 3 anahtar gerekiyor.');return;}keys-=3;hatInventory.push(hatNames[Math.floor(Math.random()*hatNames.length)]);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();openFeature('spells');};
+ }else{
+  title.textContent='🎁 GÜNLÜK GÖREVLER & ÖDÜLLER';const d=dailyData(),ready=d.plays>=3&&d.wins>=1&&d.usedKey>=1&&!d.claimed;
+  body.innerHTML='<div class="featureGrid"><section class="featurePanel"><h3>📅 Bugünün görevleri</h3><p>🎯 3 atış yap: '+Math.min(3,d.plays)+'/3</p><p>🏆 1 bölüm kazan: '+Math.min(1,d.wins)+'/1</p><p>🗝️ 1 anahtar kullan: '+Math.min(1,d.usedKey)+'/1</p><button class="featureAction" id="claimDaily" '+(ready?'':'disabled')+'>ÖDÜLÜ AL</button><p class="featureNote">Ödül: 3 anahtar, 20 tüy ve 2 büyü kartı.</p></section><section class="featurePanel"><h3>🦅 Kartal görevi</h3><p>3 aşamayı tamamla, kartal madalyasını kazan.</p><p>'+(localStorage.getItem('abg_eagle')==='yes'?'🏅 Madalya sende!':'Henüz madalya yok.')+'</p><button class="featureAction" id="eagleModalStart">KARTAL GÖREVİNE GİR</button></section></div>';
+  const claim=document.getElementById('claimDaily');if(claim)claim.onclick=()=>{const q=dailyData();if(q.plays<3||q.wins<1||q.usedKey<1||q.claimed)return;q.claimed=true;localStorage.setItem('abg_daily',JSON.stringify(q));keys=Math.min(99,keys+3);feathers+=20;spellCount+=2;localStorage.setItem('abg_keys',String(keys));localStorage.setItem('abg_feathers',String(feathers));saveGameMeta2();openFeature('extras');};
+  document.getElementById('eagleModalStart').onclick=()=>{eagleMode=true;selectedLevel=level;closeMenu();};
+ }
+}
+function makeArenaCode(name,points){const data={id:'ABG-ARENA',v:1,level:level,stage:1,score:Math.max(0,Math.floor(points)),name:name,shots:shots,date:new Date().toISOString().slice(0,10)};return btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function readArenaCode(code){const raw=atob(String(code).trim().replace(/-/g,'+').replace(/_/g,'/'));const d=JSON.parse(decodeURIComponent(escape(raw)));if(d.id!=='ABG-ARENA'||d.v!==1||!Number.isFinite(d.score)||!Number.isFinite(d.level))throw Error('bad code');return d;}
+function startArena(p1,p2,opponent){arenaMode=true;arenaPending=false;arenaFinished=false;arenaTurn=0;arenaNames=[(p1||playerName||'Oyuncu 1').slice(0,18),(p2||'Rakip').slice(0,18)];arenaScores=[0,0];arenaOpponent=opponent||null;score=0;selectedLevel=Math.max(1,Math.min(40,Number(opponent&&opponent.level)||selectedLevel));level=selectedLevel;stage=1;document.getElementById('featureModal').style.display='none';closeMenu();updateArenaBadge();}
+function updateArenaBadge(){const e=document.getElementById('arenaBadge');if(arenaMode){e.style.display='inline-block';e.textContent='⚔️ '+arenaNames[arenaTurn]+' · '+(arenaTurn+1)+'/2';}else e.style.display='none';}
+function shareArenaCode(){if(!arenaLastCode)return;try{if(navigator.share){navigator.share({title:'Angry Birds GPT Arena',text:'Düello kodum: '+arenaLastCode}).catch(()=>prompt('Kodu diğer cihaza gönder:',arenaLastCode));}else prompt('Kodu diğer cihaza gönder:',arenaLastCode);}catch(_){prompt('Kodu kopyala:',arenaLastCode);}}
+function finishArenaRound(){
+ const points=score;
+ if(arenaOpponent){arenaLastCode=makeArenaCode(arenaNames[0],points);const enemy=Math.floor(arenaOpponent.score);arenaMode=false;arenaFinished=true;showPanel(points>enemy?'KAZANDIN! 🏆':points<enemy?'RAKİP KAZANDI!':'BERABERE!',arenaNames[0]+': '+points+' puan · '+arenaNames[1]+': '+enemy+' puan. Kendi kodunu gönderip rövanş yapabilirsin.','Menüye dön');}
+ else if(arenaTurn===0){arenaScores[0]=points;arenaTurn=1;score=0;reset(false);arenaPending=true;updateArenaBadge();showPanel('SIRA '+arenaNames[1]+'’DE! ⚔️',arenaNames[0]+' '+points+' puan yaptı. Aynı kuleyi ikinci oyuncu oynayacak.','Oyuncu 2 başlasın');}
+ else{arenaScores[1]=points;const winner=arenaScores[0]===arenaScores[1]?'BERABERE!':(arenaScores[0]>arenaScores[1]?arenaNames[0]+' KAZANDI! 🏆':arenaNames[1]+' KAZANDI! 🏆');const i=arenaScores[0]>=arenaScores[1]?0:1;arenaLastCode=makeArenaCode(arenaNames[i],arenaScores[i]);arenaMode=false;arenaFinished=true;updateArenaBadge();showPanel(winner,arenaNames[0]+': '+arenaScores[0]+' puan · '+arenaNames[1]+': '+arenaScores[1]+' puan. Sonucu kodla arkadaşına gönderebilirsin.','Menüye dön');}
+ document.getElementById('shareBattle').style.display='inline-block';
+}
+document.getElementById('quickActions').querySelectorAll('[data-feature]').forEach(b=>b.onclick=()=>openFeature(b.dataset.feature));
+document.getElementById('featureClose').onclick=()=>document.getElementById('featureModal').style.display='none';
+document.getElementById('keyInfo').onclick=()=>openFeature('collection');
+document.getElementById('shareBattle').onclick=shareArenaCode;
+document.getElementById('next').onclick=()=>{
+ if(arenaFinished){arenaFinished=false;document.getElementById('shareBattle').style.display='none';openMenu();return;}
+ if(arenaPending){arenaPending=false;panel.style.display='none';updateArenaBadge();return;}
+ if(arenaMode&&(won||lost)){finishArenaRound();return;}
+ if(won&&stage<3){stage++;reset(false);return;}
+ if(won){stage=1;wins++;localStorage.setItem('abg_wins',wins);unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false;}keys=Math.min(99,keys+1);spellCount=Math.min(99,spellCount+1);localStorage.setItem('abg_keys',String(keys));saveGameMeta2();selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false);openMenu();}
+ else{reset(false);openMenu();}
+};
+
+
+selectedSpell=Number(localStorage.getItem('abg_selected_spell')||0)%3;
+function castSpell(){
+ if(spellCount<=0){alert('Büyü kartın kalmadı. Bölüm kazanarak yeni kart topla.');return;}
+ spellCount--;localStorage.setItem('abg_spells',String(spellCount));playGameSound(720,.3,.055,'sine');
+ if(selectedSpell===0){
+  pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp-=2;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});
+  burst(W*.72,H*.4,'#f7d45b');
+ }else if(selectedSpell===1){
+  blocks.forEach(k=>{k.hp-=2;k.hit=true;if(k.hp<=0)k.dead=true;});
+  pigs.forEach(p=>{if(p.alive&&p.boss){p.hp-=1;if(p.hp<=0)p.alive=false;}});
+  burst(W*.7,H*.52,'#9ce8ff');
+ }else{
+  pigs.forEach(p=>{if(p.alive){if(p.boss){p.hp-=3;if(p.hp<=0)p.alive=false;}else p.alive=false;if(!p.alive)score+=p.boss?1800:500;}});
+  blocks.forEach(k=>{k.hp-=1;k.hit=true;if(k.hp<=0)k.dead=true;});
+  burst(W*.72,H*.5,'#ffe96a');
+ }
+ feathers+=2;localStorage.setItem('abg_feathers',String(feathers));
+ document.getElementById('castSpell').textContent='✨ '+spellNames[selectedSpell]+' ('+spellCount+')';
+}
+function playGameSound(freq,duration,volume,type){
+ if(!audioCtx)return;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type=type||'triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);
+ o.frequency.exponentialRampToValueAtTime(Math.max(60,freq*.56),audioCtx.currentTime+duration);
+ g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+ o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02);
+}
+function playPianoNote(freq,time,duration,volume){
+ if(!audioCtx||!musicOn)return;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+ o.type='triangle';o.frequency.setValueAtTime(freq,time);filter.type='lowpass';filter.frequency.setValueAtTime(3200,time);
+ g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(volume,time+.018);g.gain.exponentialRampToValueAtTime(.0001,time+duration);
+ o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start(time);o.stop(time+duration+.03);
+ const overtone=audioCtx.createOscillator(),og=audioCtx.createGain();overtone.type='sine';overtone.frequency.setValueAtTime(freq*2,time);
+ og.gain.setValueAtTime(.0001,time);og.gain.exponentialRampToValueAtTime(volume*.16,time+.01);og.gain.exponentialRampToValueAtTime(.0001,time+duration*.45);
+ overtone.connect(og);og.connect(audioCtx.destination);overtone.start(time);overtone.stop(time+duration*.5);
+}
+startMusic=function(){
+ if(!musicOn||!audioCtx)return;
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ if(musicTimer)return;
+ const melody=[523.25,659.25,783.99,1046.5,987.77,783.99,659.25,587.33,523.25,587.33,659.25,783.99,880,783.99,659.25,587.33,523.25,659.25,880,1046.5,1174.66,1046.5,880,783.99,698.46,783.99,880,987.77,1174.66,1046.5,880,783.99];
+ const harmony=[[261.63,329.63,392],[293.66,369.99,440],[220,277.18,329.63],[261.63,329.63,392],[196,246.94,293.66],[261.63,329.63,392],[220,277.18,329.63],[261.63,329.63,392]];
+ const bass=[130.81,146.83,110,130.81,98,130.81,110,130.81],beat=60/112;let step=0;
+ musicTimer=setInterval(()=>{
+  if(!audioCtx||!musicOn)return;
+  const n=step%32,now=audioCtx.currentTime+.035;
+  playPianoNote(melody[n],now,.32,.036);
+  if(n%4===0){const ch=harmony[Math.floor(n/4)%8];ch.forEach((v,j)=>playPianoNote(v,now+j*.012,1.12,.012));playPianoNote(bass[Math.floor(n/4)%8],now,.78,.025);}
+  else if(n%2===0)playPianoNote(bass[Math.floor(n/4)%8]*2,now,.22,.012);
+  step++;
+ },beat*1000);
+};
+stopMusic=function(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}};
+document.getElementById('castSpell').onclick=castSpell;
+document.getElementById('birdSkill').onclick=useBirdPower;
+document.getElementById('musicToggle').onclick=()=>{
+ musicOn=!musicOn;localStorage.setItem('abg_music',musicOn?'on':'off');
+ if(musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(_){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();startMusic();}
+ else stopMusic();
+ renderMenu();
+};
+const baseFireForSound=fire;
+fire=function(){baseFireForSound();playGameSound(295,.18,.045,'triangle');};
+const baseDrawBirdForHat=drawBird;
+drawBird=function(b){
+ baseDrawBirdForHat(b);
+ if(hatInventory.length){ctx.save();ctx.translate(b.x,b.y);ctx.fillStyle='#f6d45f';ctx.strokeStyle='#704b28';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-b.r*.55,-b.r*.82);ctx.lineTo(0,-b.r*1.48);ctx.lineTo(b.r*.55,-b.r*.82);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(0,-b.r*.82,b.r*.72,b.r*.13,0,0,Math.PI*2);ctx.fill();ctx.restore();}
+};
+const baseUpdateForPhysics=update;
+update=function(dt){
+ baseUpdateForPhysics(dt);
+ const step=Math.min(dt/16.67,2);
+ blocks.forEach(k=>{
+  const supported=k.y+k.h/2>=ground-2||blocks.some(q=>q!==k&&q.y>k.y&&Math.abs(q.x-k.x)<(q.w+k.w)/2-2&&Math.abs((q.y-q.h/2)-(k.y+k.h/2))<14);
+  if(k.hit){k.hit=false;k.vy=(k.vy||0)-.35;}
+  if(!supported||Math.abs(k.vx||0)>.08||Math.abs(k.vy||0)>.08){
+   k.vy=(k.vy||0)+.22*step;k.x+=(k.vx||0)*step;k.y+=(k.vy||0)*step;k.vx=(k.vx||0)*.94;
+   if(k.y+k.h/2>=ground){k.y=ground-k.h/2;k.vy=0;k.vx*=.7;}
+  }
+ });
+ pigs.forEach(p=>{
+  if(!p.alive)return;
+  const supported=p.y+p.r>=ground-1||blocks.some(k=>Math.abs(k.x-p.x)<k.w/2+p.r*.55&&Math.abs((k.y-k.h/2)-(p.y+p.r))<15);
+  if(!supported){p.vy=(p.vy||0)+.2*step;p.y+=p.vy*step;if(p.y+p.r>=ground){p.y=ground-p.r;p.vy=0;}}
+  else p.vy=0;
+ });
+};
+
 function loop(t){update(t-last||16);last=t;draw();requestAnimationFrame(loop)}resize();requestAnimationFrame(loop);
 })();
 </script></body></html>
