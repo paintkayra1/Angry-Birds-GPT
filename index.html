@@ -463,6 +463,20 @@ function startMusic(){
  },285);
 }
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+const adventureTheme=new Audio('assets/world_theme.wav');
+adventureTheme.loop=true;adventureTheme.preload='auto';adventureTheme.volume=.28;
+const fallbackStartMusic=startMusic,fallbackStopMusic=stopMusic;
+startMusic=function(){
+ if(!musicOn)return;
+ try{
+  const result=adventureTheme.play();
+  if(result&&typeof result.catch==='function')result.catch(()=>fallbackStartMusic());
+ }catch(_){fallbackStartMusic();}
+};
+stopMusic=function(){
+ try{adventureTheme.pause();adventureTheme.currentTime=0;}catch(_){}
+ fallbackStopMusic();
+};
 document.getElementById('birdPrev').onclick=()=>{selectedBird=(selectedBird+2)%3;renderFlock()};
 document.getElementById('birdNext').onclick=()=>{selectedBird=(selectedBird+1)%3;renderFlock()};
 document.getElementById('upgradeBird').onclick=()=>{let lv=birdLevels[selectedBird]||1,cost=lv*5;if(lv>=10||feathers<cost)return;feathers-=cost;birdLevels[selectedBird]=lv+1;localStorage.setItem('abg_feathers',feathers);localStorage.setItem('abg_bird_levels',JSON.stringify(birdLevels));renderFlock();featherBurst()};
