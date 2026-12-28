@@ -39,6 +39,88 @@
 #gameHudExtras{z-index:6}#panel{z-index:7;backdrop-filter:blur(5px)}#panel>div{border:3px solid #fff;background:linear-gradient(145deg,#fff6da,#f3d18d);box-shadow:0 8px 0 #95683c,0 18px 35px #10243b99}
 @media(max-width:650px){#mainMenu{padding:9px}.menuGrid{grid-template-columns:1fr;gap:10px}.menuCard{padding:13px}.menuCard#flockCard{grid-column:auto}.levelMap{grid-template-columns:repeat(4,1fr)}.birdPortrait{width:90px;height:90px}.menuTop{justify-content:space-between}.menuLogo{font-size:22px}.menuTop button{padding:8px;font-size:12px}}
 @media(orientation:landscape) and (max-height:500px){#mainMenu{padding:7px 12px}.menuGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:7px auto;max-height:calc(100vh - 132px);overflow:hidden}.menuCard{padding:8px}.menuCard#flockCard{grid-column:span 2;min-height:130px}.menuLogo{font-size:23px}.menuName{padding:6px;margin:4px auto}.menuFooter{margin:6px auto}.menuCard p{font-size:11px;margin:3px 0}.birdPortrait{width:78px;height:78px}}
+
+/* Full-screen compact main menu: no page scrolling on phones. */
+#mainMenu{display:none;flex-direction:column;gap:5px;height:100dvh;width:100vw;min-height:0;overflow:hidden;overscroll-behavior:none;padding:8px 12px 7px}
+#mainMenu .menuTop{width:min(1120px,100%);margin:0 auto;min-height:34px;flex:0 0 auto}
+#mainMenu .menuName{margin:0 auto;padding:6px 13px;flex:0 0 auto}
+#mainMenu .menuGrid{width:min(1120px,100%);flex:1 1 0;min-height:0;margin:0 auto;display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:minmax(0,1fr);gap:10px;overflow:hidden}
+#mainMenu .menuGrid>.menuCard:nth-of-type(n+3){display:none}
+#mainMenu .menuCard{min-width:0;min-height:0;overflow:hidden;padding:12px;border-radius:19px}
+#mainMenu #flockCard{grid-column:auto;min-height:0}
+#mainMenu .menuFooter{flex:0 0 auto;margin:0 auto;gap:8px}
+#mainMenu .menuSmall:last-child{flex:0 0 auto;text-align:center;margin:0 auto;font-size:10px}
+#mainMenu .levelMap{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+#mainMenu .levelBtn{min-height:30px;padding:3px 2px;font-size:12px;border-radius:10px}
+#mainMenu .birdPortrait{width:clamp(62px,11vh,100px);height:clamp(62px,11vh,100px)}
+#mainMenu .flockRow{margin:3px auto;gap:6px}
+#mainMenu .birdInfo{min-width:100px}
+#mainMenu .birdInfo strong{font-size:17px}
+#mainMenu .birdInfo small{font-size:10px;margin:2px 0}
+#mainMenu .flockArrow{width:34px;height:34px;flex:0 0 34px}
+#quickActions{width:min(1120px,100%);flex:0 0 auto;margin:0 auto;display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
+#quickActions button{flex:1;min-width:0;border:1px solid #fff9;border-radius:11px;padding:7px 5px;background:linear-gradient(#fff0a0,#ffba36);color:#563500;font-weight:1000;font-size:clamp(10px,1.5vw,13px);box-shadow:0 3px 0 #a86c25}
+#gameHudExtras{top:56px;left:9px;right:9px;display:none;flex-wrap:wrap;gap:6px}
+#gameHudExtras button{padding:8px 10px;font-size:12px;border-radius:11px}
+#hud{gap:7px;flex-wrap:wrap}
+.featureModal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:12px;background:#061b31d9;backdrop-filter:blur(8px)}
+.featureDialog{width:min(900px,96vw);height:min(620px,92dvh);display:flex;flex-direction:column;overflow:hidden;border:2px solid #fff9;border-radius:23px;background:linear-gradient(145deg,#fff8e4,#f2d293);color:#51341e;box-shadow:0 12px 0 #8e6038,0 24px 60px #071b2ccc}
+.featureHead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(120deg,#184f78,#287fa9);color:#fff;flex:0 0 auto}
+.featureHead h2{margin:0;font-size:clamp(17px,3vw,25px)}
+.featureHead button{border:0;border-radius:10px;padding:7px 12px;background:#ffcf42;color:#543500;font-weight:1000}
+#featureBody{flex:1;min-height:0;overflow:hidden;padding:12px}
+.collectionGrid{height:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+.collectionItem{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;border:1px solid #c19a63;border-radius:14px;background:linear-gradient(#fff8e7,#f5d79f);text-align:center}
+.collectionOrb{width:clamp(34px,7vw,62px);height:clamp(34px,7vw,62px);display:grid;place-items:center;border:3px solid #fff;border-radius:50%;font-size:22px;box-shadow:0 4px 0 #a67c49}
+.collectionItem strong{font-size:clamp(10px,1.5vw,13px)}
+.collectionItem small{font-size:10px;font-weight:800;opacity:.75}
+.collectionItem button,.featureAction{border:0;border-radius:9px;padding:6px 9px;background:linear-gradient(#ffe987,#f0a929);color:#543400;font-size:11px;font-weight:1000}
+.featureStats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-weight:1000;padding:7px}
+.featureGrid{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.featurePanel{padding:13px;border:1px solid #c4a16f;border-radius:15px;background:#fff4d9;min-width:0}
+.featurePanel h3{margin:0 0 8px}
+.featurePanel p{margin:5px 0;font-size:13px;line-height:1.35}
+.featurePanel input,.featurePanel textarea{width:100%;margin:4px 0 8px;padding:9px;border:2px solid #d1b17c;border-radius:9px;background:#fffdf5;color:#432b1b;font:700 14px system-ui}
+.featurePanel textarea{height:70px;resize:none}
+.featurePanel button{margin:4px 4px 0 0}
+.featureForm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.featureForm label{font-weight:900;font-size:12px}
+.featureNote{font-size:11px!important;opacity:.75}
+#shareBattle{display:none;margin-top:8px}
+@media(orientation:landscape) and (max-height:600px){
+ #mainMenu{padding:5px 9px;gap:4px}
+ #mainMenu .menuTop{min-height:28px}
+ #mainMenu .menuTop button{padding:6px 9px;font-size:11px}
+ #mainMenu .menuLogo{font-size:clamp(17px,2.7vw,25px);margin:0}
+ #mainMenu .menuName{padding:4px 9px;font-size:12px}
+ #mainMenu .menuGrid{gap:7px}
+ #mainMenu .menuCard{padding:8px}
+ #mainMenu .menuCard h3{font-size:14px;margin-bottom:3px}
+ #mainMenu .menuCard p{font-size:10px;margin:2px 0}
+ #mainMenu .birdPortrait{width:68px;height:68px}
+ #mainMenu .birdShowcase{gap:5px}
+ #mainMenu .flockArrow{width:29px;height:29px;flex-basis:29px}
+ #mainMenu .menuFooter button{padding:7px 11px;font-size:12px}
+ #quickActions button{padding:5px 3px;font-size:10px}
+ #mainMenu .menuSmall:last-child{font-size:9px}
+ #gameHudExtras{top:48px;left:7px;right:7px;gap:4px}
+ #gameHudExtras button{padding:6px 8px;font-size:10px}
+ .featureDialog{height:94dvh}
+ #featureBody{padding:7px}
+ .collectionGrid{gap:5px}
+ .collectionItem{padding:3px}
+ .collectionOrb{width:38px;height:38px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #mainMenu .menuGrid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+ #mainMenu .levelMap{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #mainMenu .menuCard:nth-of-type(n+3){display:none}
+ #quickActions{flex-wrap:wrap}
+ #quickActions button{flex:1 1 40%}
+ .collectionGrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+ .featureGrid{grid-template-columns:1fr;overflow:auto}
+}
+
 </style></head><body><canvas id="game"></canvas>
 <div id="mainMenu">
  <div class="menuTop"><button id="renamePlayer">✏️ İsim değiştir</button><div class="menuLogo">🐦 ANGRY BIRDS GPT</div><button id="musicToggle">♫ Müzik: Açık</button></div>
@@ -51,10 +133,12 @@
   <section class="menuCard"><h3>🗝️ Anahtarlar ve güçler</h3><p>Her bölümde sınırlı anahtar kullan. Anahtar; bir engeli zayıflatır.</p><button id="keyInfo">Anahtarları göster</button></section>
  </div>
  <div class="menuFooter"><button id="menuPlay">▶ BÖLÜME BAŞLA</button><button id="menuReset">↻ Bölümü sıfırla</button></div>
+ <div id="quickActions"><button data-feature="collection">🐦 KUŞ KOLEKSİYONU</button><button data-feature="arena">⚔️ ARENA / DÜELLO</button><button data-feature="spells">✨ BÜYÜLER & ŞAPKALAR</button><button data-feature="extras">🎁 GÖREVLER</button></div>
  <div class="menuSmall">İlerleme bu cihazda saklanır. İnternet gerekmez.</div>
 </div>
-<div id="gameHudExtras"><button id="useKey">🗝️ Anahtar kullan (<span id="keysHud">3</span>)</button><button id="backMenu">☰ Menü</button></div>
-<div id="startScreen"><div class="coverCard"><svg class="coverArt" viewBox="0 0 640 330" role="img" aria-label="Kırmızı kuş sapanla domuz kulesine uçuyor"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4db8ed"/><stop offset="1" stop-color="#d5f5ff"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e9a34d"/><stop offset="1" stop-color="#98552c"/></linearGradient></defs><rect width="640" height="330" rx="24" fill="url(#sky)"/><circle cx="540" cy="54" r="27" fill="#fff3a4"/><path d="M0 255 Q120 210 235 260 T470 250 T640 245 V330 H0" fill="#72c75b"/><path d="M0 290 Q170 265 330 300 T640 285 V330 H0" fill="#3f9d4a"/><g fill="#fff" opacity=".85"><ellipse cx="95" cy="65" rx="45" ry="15"/><ellipse cx="130" cy="60" rx="32" ry="20"/><ellipse cx="450" cy="92" rx="48" ry="15"/></g><g stroke="#754327" stroke-width="7" stroke-linejoin="round"><path d="M430 245 V132 H470 V245 M540 245 V132 H580 V245" fill="url(#wood)"/><path d="M410 135 H600 V155 H410Z" fill="url(#wood)"/><path d="M420 205 H590 V225 H420Z" fill="url(#wood)"/><path d="M450 95 H565 V115 H450Z" fill="#b9c4ca"/><path d="M465 115 L465 132 M550 115 L550 132" fill="none"/></g><g transform="translate(510 185)"><ellipse cx="0" cy="0" rx="35" ry="30" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="-22" cy="-24" rx="12" ry="16" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="22" cy="-24" rx="12" ry="16" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="-11" cy="-5" rx="7" ry="9" fill="white"/><ellipse cx="12" cy="-5" rx="7" ry="9" fill="white"/><circle cx="-10" cy="-4" r="3"/><circle cx="13" cy="-4" r="3"/><ellipse cx="0" cy="13" rx="17" ry="10" fill="#b8e77e"/><circle cx="-8" cy="13" r="3" fill="#396d2c"/><circle cx="8" cy="13" r="3" fill="#396d2c"/></g><g transform="translate(220 180)"><path d="M-52 72 Q-70 15 -30 -40 Q0 -78 46 -48 Q88 -18 70 42 Q50 92 -10 90Z" fill="#e83e35" stroke="#8f251e" stroke-width="5"/><path d="M-22 -51 Q-5 -96 22 -78 Q32 -68 23 -45" fill="#c92d28"/><ellipse cx="12" cy="24" rx="48" ry="39" fill="#fff0d7"/><path d="M-4 -8 Q18 -29 42 -6" stroke="#311d19" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="28" cy="3" rx="12" ry="16" fill="white"/><circle cx="32" cy="4" r="5"/><path d="M58 24 L104 38 L58 52Z" fill="#ffbf37" stroke="#a96819" stroke-width="4"/></g><path d="M95 268 Q125 205 154 174 M95 268 Q123 276 150 245" fill="none" stroke="#754327" stroke-width="14" stroke-linecap="round"/><path d="M147 175 Q180 154 202 153" fill="none" stroke="#d9a16b" stroke-width="6"/><g fill="#fff" opacity=".9"><path d="M286 105 l38 -12 -20 28Z"/><path d="M345 145 l42 -15 -23 29Z"/></g><g fill="#d5dce0" stroke="#87949d" stroke-width="3"><path d="M390 255 l28 -28 22 30 -26 22Z"/><path d="M585 250 l20 -26 23 22 -20 25Z"/></g></svg><h1>KUŞLAR HAZIR MI?</h1><p>Sapanı ger, hedef al ve domuz kulesini yık!</p><button id="playGame">OYNA</button></div></div><div id="hud"><span>🐦 ANGRY BIRDS GPT</span><span id="stats">Bölüm 1 · ⭐ 0</span><button id="restart">↻</button></div><div id="panel"><div><h1 id="panelTitle">Harika!</h1><p id="panelText"></p><button id="next">Devam et</button></div></div>
+<div id="gameHudExtras"><button id="useKey">🗝️ Anahtar (<span id="keysHud">3</span>)</button><button id="birdSkill">⚡ KUŞ YETENEĞİ</button><button id="castSpell">✨ BÜYÜ (<span id="spellCountHud">3</span>)</button><button id="backMenu">☰ Menü</button></div>
+<div id="startScreen"><div class="coverCard"><svg class="coverArt" viewBox="0 0 640 330" role="img" aria-label="Kırmızı kuş sapanla domuz kulesine uçuyor"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#4db8ed"/><stop offset="1" stop-color="#d5f5ff"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#e9a34d"/><stop offset="1" stop-color="#98552c"/></linearGradient></defs><rect width="640" height="330" rx="24" fill="url(#sky)"/><circle cx="540" cy="54" r="27" fill="#fff3a4"/><path d="M0 255 Q120 210 235 260 T470 250 T640 245 V330 H0" fill="#72c75b"/><path d="M0 290 Q170 265 330 300 T640 285 V330 H0" fill="#3f9d4a"/><g fill="#fff" opacity=".85"><ellipse cx="95" cy="65" rx="45" ry="15"/><ellipse cx="130" cy="60" rx="32" ry="20"/><ellipse cx="450" cy="92" rx="48" ry="15"/></g><g stroke="#754327" stroke-width="7" stroke-linejoin="round"><path d="M430 245 V132 H470 V245 M540 245 V132 H580 V245" fill="url(#wood)"/><path d="M410 135 H600 V155 H410Z" fill="url(#wood)"/><path d="M420 205 H590 V225 H420Z" fill="url(#wood)"/><path d="M450 95 H565 V115 H450Z" fill="#b9c4ca"/><path d="M465 115 L465 132 M550 115 L550 132" fill="none"/></g><g transform="translate(510 185)"><ellipse cx="0" cy="0" rx="35" ry="30" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="-22" cy="-24" rx="12" ry="16" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="22" cy="-24" rx="12" ry="16" fill="#76c93d" stroke="#386c29" stroke-width="4"/><ellipse cx="-11" cy="-5" rx="7" ry="9" fill="white"/><ellipse cx="12" cy="-5" rx="7" ry="9" fill="white"/><circle cx="-10" cy="-4" r="3"/><circle cx="13" cy="-4" r="3"/><ellipse cx="0" cy="13" rx="17" ry="10" fill="#b8e77e"/><circle cx="-8" cy="13" r="3" fill="#396d2c"/><circle cx="8" cy="13" r="3" fill="#396d2c"/></g><g transform="translate(220 180)"><path d="M-52 72 Q-70 15 -30 -40 Q0 -78 46 -48 Q88 -18 70 42 Q50 92 -10 90Z" fill="#e83e35" stroke="#8f251e" stroke-width="5"/><path d="M-22 -51 Q-5 -96 22 -78 Q32 -68 23 -45" fill="#c92d28"/><ellipse cx="12" cy="24" rx="48" ry="39" fill="#fff0d7"/><path d="M-4 -8 Q18 -29 42 -6" stroke="#311d19" stroke-width="12" stroke-linecap="round" fill="none"/><ellipse cx="28" cy="3" rx="12" ry="16" fill="white"/><circle cx="32" cy="4" r="5"/><path d="M58 24 L104 38 L58 52Z" fill="#ffbf37" stroke="#a96819" stroke-width="4"/></g><path d="M95 268 Q125 205 154 174 M95 268 Q123 276 150 245" fill="none" stroke="#754327" stroke-width="14" stroke-linecap="round"/><path d="M147 175 Q180 154 202 153" fill="none" stroke="#d9a16b" stroke-width="6"/><g fill="#fff" opacity=".9"><path d="M286 105 l38 -12 -20 28Z"/><path d="M345 145 l42 -15 -23 29Z"/></g><g fill="#d5dce0" stroke="#87949d" stroke-width="3"><path d="M390 255 l28 -28 22 30 -26 22Z"/><path d="M585 250 l20 -26 23 22 -20 25Z"/></g></svg><h1>KUŞLAR HAZIR MI?</h1><p>Sapanı ger, hedef al ve domuz kulesini yık!</p><button id="playGame">OYNA</button></div></div><div id="hud"><span>🐦 ANGRY BIRDS GPT</span><span id="stats">Bölüm 1 · ⭐ 0</span><span id="arenaBadge"></span><button id="restart">↻</button></div><div id="panel"><div><h1 id="panelTitle">Harika!</h1><p id="panelText"></p><button id="next">Devam et</button><button id="shareBattle">📨 DÜELLO KODUNU PAYLAŞ</button></div></div>
+<div id="featureModal" class="featureModal"><div class="featureDialog"><div class="featureHead"><h2 id="featureTitle">OYUN</h2><button id="featureClose">✕ KAPAT</button></div><div id="featureBody"></div></div></div>
 <script>
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),stats=document.getElementById('stats'),panel=document.getElementById('panel');
