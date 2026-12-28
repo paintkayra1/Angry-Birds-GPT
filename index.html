@@ -441,8 +441,8 @@ function renderMenu(){renderFlock();
  let d=dailyData();document.getElementById('dailyTasks').innerHTML='<p>🎯 3 atış yap: '+Math.min(d.plays,3)+'/3</p><p>🏆 1 bölüm kazan: '+Math.min(d.wins,1)+'/1</p><p>🗝️ Anahtar kullan: '+Math.min(d.usedKey,1)+'/1</p>';
  document.getElementById('eagleStatus').textContent=localStorage.getItem('abg_eagle')==='yes'?'🏅 Kartal madalyası kazanıldı!':'Özel görev: 3 hedefi vur.';
 }
-function openMenu(){menu.style.display='flex';document.getElementById('gameHudExtras').style.display='none';document.getElementById('hud').style.display='none';renderMenu()}
-function closeMenu(){menu.style.display='none';document.getElementById('gameHudExtras').style.display='flex';document.getElementById('hud').style.display='flex';level=selectedLevel;stage=1;reset(false);startMusic()}
+function openMenu(){menu.style.display='flex';document.getElementById('gameHudExtras').style.display='none';document.getElementById('hud').style.display='none';renderMenu();startMusic('menu')}
+function closeMenu(){menu.style.display='none';document.getElementById('gameHudExtras').style.display='flex';document.getElementById('hud').style.display='flex';level=selectedLevel;stage=1;reset(false);startMusic('battle')}
 function startMusic(){
  if(!musicOn||!audioCtx||musicTimer)return;
  // Original playful, piano-like arpeggio; no copied game soundtrack.
@@ -464,17 +464,23 @@ function startMusic(){
 }
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 const adventureTheme=new Audio('assets/world_theme.wav');
-adventureTheme.loop=true;adventureTheme.preload='auto';adventureTheme.volume=.28;
+const islandBattleTheme=new Audio('assets/world_island_battle.wav');
+const forestBattleTheme=new Audio('assets/world_forest_battle.wav');
+[adventureTheme,islandBattleTheme,forestBattleTheme].forEach(a=>{a.loop=true;a.preload='auto';a.volume=.26;});
+let musicMode='menu';
 const fallbackStartMusic=startMusic,fallbackStopMusic=stopMusic;
-startMusic=function(){
+startMusic=function(mode){
+ if(mode)musicMode=mode;
  if(!musicOn)return;
+ const selectedTheme=musicMode==='menu'?adventureTheme:(level<=20?islandBattleTheme:forestBattleTheme);
+ [adventureTheme,islandBattleTheme,forestBattleTheme].forEach(a=>{if(a!==selectedTheme){a.pause();try{a.currentTime=0;}catch(_){}}});
  try{
-  const result=adventureTheme.play();
+  const result=selectedTheme.play();
   if(result&&typeof result.catch==='function')result.catch(()=>fallbackStartMusic());
  }catch(_){fallbackStartMusic();}
 };
 stopMusic=function(){
- try{adventureTheme.pause();adventureTheme.currentTime=0;}catch(_){}
+ [adventureTheme,islandBattleTheme,forestBattleTheme].forEach(a=>{try{a.pause();a.currentTime=0;}catch(_){}});
  fallbackStopMusic();
 };
 document.getElementById('birdPrev').onclick=()=>{selectedBird=(selectedBird+2)%3;renderFlock()};
