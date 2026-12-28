@@ -12,7 +12,7 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - name: Publish Windows game
-        run: dotnet publish windows/AngryBirdsGPT.csproj -c Release -r win-x64 --self-contained false -o publish
+        run: dotnet publish windows/AngryBirdsGPT.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
       - name: Package EXE
         run: Compress-Archive -Path publish\* -DestinationPath AngryBirdsGPT-Windows-x64.zip
       - uses: actions/upload-artifact@v4
