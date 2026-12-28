@@ -423,7 +423,7 @@ function showNicknameGate(){
 }
 function saveNickname(){
  const input=document.getElementById('nicknameInput');
- const value=input.value.trim().replace(/\\s+/g,' ');
+ const value=input.value.trim().split(' ').filter(Boolean).join(' ');
  if(value.length<2||value.length>16){input.setCustomValidity('Takma ad 2 ile 16 karakter arasında olmalı.');input.reportValidity();return;}
  playerName=value;localStorage.setItem('abg_name',playerName);
  document.getElementById('welcomeNickname').textContent='Hoş geldin '+playerName;
