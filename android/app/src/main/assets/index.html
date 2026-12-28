@@ -108,8 +108,7 @@ document.getElementById('playGame').onclick=()=>{document.getElementById('startS
 document.getElementById('menuPlay').onclick=()=>{if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();closeMenu()};
 document.getElementById('renamePlayer').onclick=()=>{let n=prompt('Yeni oyuncu adın:',playerName);if(n&&n.trim()){playerName=n.trim().slice(0,18);localStorage.setItem('abg_name',playerName);renderMenu()}};
 document.getElementById('musicToggle').onclick=()=>{musicOn=!musicOn;localStorage.setItem('abg_music',musicOn?'on':'off');if(musicOn){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();startMusic()}else stopMusic();renderMenu()};
-document.getElementById('keyInfo').onclick=()=>alert('Anahtar sayın: '+keys+'
-Bölümde anahtar düğmesine basarak bir engeli anında zayıflatabilirsin. Anahtarlar görevlerle kazanılır.');
+document.getElementById('keyInfo').onclick=()=>alert('Anahtar sayın: '+keys+'\nBölümde anahtar düğmesine basarak bir engeli anında zayıflatabilirsin. Anahtarlar görevlerle kazanılır.');
 document.getElementById('useKey').onclick=()=>{if(keys<=0){alert('Anahtarın kalmadı! Günlük görevleri tamamla.');return}if(blocks.length){blocks.sort((a,b)=>a.hp-b.hp);let k=blocks.shift();burst(k.x,k.y,'#ffe36b');keys--;localStorage.setItem('abg_keys',keys);let d=dailyData();d.usedKey++;localStorage.setItem('abg_daily',JSON.stringify(d));document.getElementById('keysHud').textContent=keys;document.getElementById('keyCount').textContent=keys}else alert('Kullanılacak engel kalmadı!')};
 document.getElementById('backMenu').onclick=openMenu;
 document.getElementById('eagleStart').onclick=()=>{eagleMode=true;selectedLevel=level;closeMenu()};
