@@ -187,6 +187,13 @@
 @media(max-width:760px){.menuGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#flockCard{grid-column:1/-1}#quickActions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#quickActions button{min-height:58px}}
 @media(max-width:420px){.menuGrid{grid-template-columns:1fr}.menuTop{gap:6px}.menuTop button{font-size:11px;padding:8px}.menuLogo{font-size:22px}.hubGrid{grid-template-columns:1fr}}
 
+
+.levelBtn.boss{background:linear-gradient(#ffd1a2,#e87543);box-shadow:0 4px #9d452c;color:#542315}
+.levelBtn.boss.current{outline:3px solid #ffe9aa}
+#quickActions button:nth-child(3n+1){background:linear-gradient(155deg,#fff4b4,#ffc44a)}
+#quickActions button:nth-child(3n+2){background:linear-gradient(155deg,#e9f8ff,#82c9ef)}
+#quickActions button:nth-child(3n){background:linear-gradient(155deg,#ffe5da,#ef987a)}
+
 </style></head><body><canvas id="game"></canvas>
 <div id="mainMenu">
  <div class="menuTop"><button id="renamePlayer">✏️ İsim değiştir</button><div class="menuLogo">🐦 ANGRY BIRDS GPT</div><button id="musicToggle">♫ Müzik: Açık</button></div>
@@ -342,13 +349,31 @@ function renderMenu(){renderFlock();
  document.getElementById('playerName').textContent=playerName;document.getElementById('menuScore').textContent=score;document.getElementById('keyCount').textContent=keys;document.getElementById('keysHud').textContent=keys;
  document.getElementById('musicToggle').textContent='♫ Müzik: '+(musicOn?'Açık':'Kapalı');
  const map=document.getElementById('levelMap');map.innerHTML='';
- for(let i=1;i<=20;i++){let b=document.createElement('button');b.className='levelBtn '+(i>unlockedLevel?'locked':'')+(i===selectedLevel?' current':'');b.textContent=i>unlockedLevel?'🔒':i+' '+(i<=unlockedLevel?'★':'');b.disabled=i>unlockedLevel;b.onclick=()=>{selectedLevel=i;level=i;stage=1;renderMenu()};map.appendChild(b)}
+ for(let i=1;i<=60;i++){let boss=i%5===0,b=document.createElement('button');b.className='levelBtn '+(boss?'boss ':'')+(i>unlockedLevel?'locked ':'')+(i===selectedLevel?'current':'');b.textContent=i>unlockedLevel?'🔒':(boss?'👑 ':'')+i+(i<=unlockedLevel?' ★':'');b.disabled=i>unlockedLevel;b.title=boss?'Patron domuz bölümü':'Bölüm '+i;b.onclick=()=>{selectedLevel=i;level=i;stage=1;renderMenu()};map.appendChild(b)}
  let d=dailyData();document.getElementById('dailyTasks').innerHTML='<p>🎯 3 atış yap: '+Math.min(d.plays,3)+'/3</p><p>🏆 1 bölüm kazan: '+Math.min(d.wins,1)+'/1</p><p>🗝️ Anahtar kullan: '+Math.min(d.usedKey,1)+'/1</p>';
  document.getElementById('eagleStatus').textContent=localStorage.getItem('abg_eagle')==='yes'?'🏅 Kartal madalyası kazanıldı!':'Özel görev: 3 hedefi vur.';
 }
 function openMenu(){menu.style.display='block';document.getElementById('gameHudExtras').style.display='none';document.getElementById('hud').style.display='none';renderMenu()}
 function closeMenu(){menu.style.display='none';document.getElementById('gameHudExtras').style.display='flex';document.getElementById('hud').style.display='flex';level=selectedLevel;stage=1;reset(false);startMusic()}
-function startMusic(){if(!musicOn||!audioCtx)return;if(musicTimer)return;let notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23],i=0;musicTimer=setInterval(()=>{if(!musicOn||!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.28);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.3)},340)}
+function startMusic(){
+ if(!musicOn||!audioCtx||musicTimer)return;
+ // Original playful, piano-like arpeggio; no copied game soundtrack.
+ const progression=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
+ let step=0;
+ musicTimer=setInterval(()=>{
+  if(!musicOn||!audioCtx)return;
+  const now=audioCtx.currentTime,chord=progression[Math.floor(step/8)%progression.length],note=chord[step%4]*(step%8===7?2:1);
+  const play=(freq,vol,dur,delay=0)=>{
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+   o.type='triangle';o.frequency.setValueAtTime(freq,now+delay);filter.type='lowpass';filter.frequency.value=2600;
+   g.gain.setValueAtTime(.0001,now+delay);g.gain.exponentialRampToValueAtTime(vol,now+delay+.012);g.gain.exponentialRampToValueAtTime(.0001,now+delay+dur);
+   o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start(now+delay);o.stop(now+delay+dur+.03);
+  };
+  play(note,.032,.42);play(note*2,.009,.2,.025);
+  if(step%4===0){play(chord[0]/2,.012,.62);play(chord[2],.008,.35,.045);}
+  step++;
+ },285);
+}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
 document.getElementById('birdPrev').onclick=()=>{selectedBird=(selectedBird+2)%3;renderFlock()};
 document.getElementById('birdNext').onclick=()=>{selectedBird=(selectedBird+1)%3;renderFlock()};
@@ -362,7 +387,7 @@ document.getElementById('useKey').onclick=()=>{if(keys<=0){alert('Anahtarın kal
 document.getElementById('backMenu').onclick=openMenu;
 document.getElementById('eagleStart').onclick=()=>{eagleMode=true;selectedLevel=level;closeMenu()};
 document.getElementById('menuReset').onclick=()=>{level=selectedLevel;closeMenu()};
-document.getElementById('next').onclick=()=>{if(won&&stage<3){stage++;reset(false);return}if(won){stage=1;wins++;localStorage.setItem('abg_wins',wins);unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false}keys=Math.min(9,keys+1);localStorage.setItem('abg_keys',keys);selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false);openMenu()}else{reset(false);openMenu()}};
+document.getElementById('next').onclick=()=>{if(won&&stage<3){stage++;reset(false);return}if(won){stage=1;wins++;localStorage.setItem('abg_wins',wins);let pass=JSON.parse(localStorage.getItem('abg_pass')||'{"points":0,"claimed":[]}');pass.points=Math.min(100,pass.points+10);localStorage.setItem('abg_pass',JSON.stringify(pass));unlockedLevel=Math.max(unlockedLevel,level+1);localStorage.setItem('abg_unlocked',unlockedLevel);let d=dailyData();d.wins++;localStorage.setItem('abg_daily',JSON.stringify(d));if(eagleMode){localStorage.setItem('abg_eagle','yes');eagleMode=false}keys=Math.min(9,keys+1);localStorage.setItem('abg_keys',keys);selectedLevel=Math.min(unlockedLevel,level+1);level=selectedLevel;reset(false);openMenu()}else{reset(false);openMenu()}};
 
 document.getElementById('restart').onclick=()=>reset(false);addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')reset(false)});
 
