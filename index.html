@@ -253,6 +253,24 @@
  #mainMenu #quickActions button{padding:5px 3px;font-size:10px}
  #mainMenu .menuSmall:last-child{display:none}
 }#birdSkill{display:none!important}/* Ability is triggered by one tap on the game field; no skill-button hold/tap needed. */
+
+/* Feather-powered card evolution: a visible color shift and burst on every upgrade. */
+#flockCard{position:relative;isolation:isolate;overflow:hidden;transition:background .55s,box-shadow .55s,border-color .55s,filter .35s}
+#flockCard:before{content:"";position:absolute;inset:-45%;z-index:0;pointer-events:none;opacity:0;background:conic-gradient(from 0deg,transparent 0 12%,#fff9 18%,#ffe58b 24%,#8beaffaa 31%,#e6a5ff99 38%,transparent 48% 100%);filter:blur(13px);transform:scale(.65) rotate(0deg)}
+#flockCard.featherUpgrading:before{opacity:.9;animation:featherCardHalo 1.25s ease-out both}
+#flockCard.featherUpgrading{animation:featherCardColor 1.35s ease-in-out both;border-color:#fff;box-shadow:0 7px 0 #8d633c,0 0 0 3px #fff8,0 0 34px #ffe36b,0 0 65px #8bdfff}
+#flockCard[data-tier='1'].featherUpgrading{background:linear-gradient(135deg,#fff0b0,#ffcf77,#fff7df)}
+#flockCard[data-tier='2'].featherUpgrading{background:linear-gradient(135deg,#d8fbff,#8bdcf5,#f5fdff)}
+#flockCard[data-tier='3'].featherUpgrading{background:linear-gradient(135deg,#f5ddff,#c59af3,#fff0fc)}
+#flockCard[data-tier='4'].featherUpgrading{background:linear-gradient(135deg,#fff1a8,#ff9d4c,#fff5bd)}
+#flockCard>*{position:relative;z-index:1}
+#birdPortrait.featherPortraitFlash{animation:featherBirdAscend .95s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 0 15px #fff3a0)!important}
+.featherBurstParticle{font-size:clamp(19px,4vw,32px);filter:hue-rotate(var(--feather-hue,0deg)) drop-shadow(0 3px 4px #563b2866);animation:featherUpgradeFlight 1.45s cubic-bezier(.15,.7,.25,1) var(--feather-delay,0s) forwards}
+@keyframes featherCardColor{0%{filter:saturate(1);transform:scale(1)}28%{filter:saturate(1.7) brightness(1.2);transform:scale(1.018)}65%{filter:saturate(1.45) brightness(1.1)}100%{filter:saturate(1);transform:scale(1)}}
+@keyframes featherCardHalo{0%{transform:scale(.55) rotate(0deg);opacity:0}25%{opacity:.95}100%{transform:scale(1.25) rotate(210deg);opacity:0}}
+@keyframes featherBirdAscend{0%{transform:translateY(8px) scale(.86) rotate(-7deg)}45%{transform:translateY(-13px) scale(1.16) rotate(5deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes featherUpgradeFlight{0%{opacity:0;transform:translate3d(0,18px,0) rotate(-35deg) scale(.45)}18%{opacity:1}75%{opacity:.95}100%{opacity:0;transform:translate3d(35px,-125px,0) rotate(95deg) scale(1.35)}}
+
 </style><link rel="stylesheet" href="assets/cinematic-visual-upgrade.css?v=1"></head><body><canvas id="game"></canvas>
 <div id="mainMenu">
  <div class="menuTop"><button id="renamePlayer">✏️ İsim değiştir</button><div class="menuLogo">🐦 ANGRY BIRDS GPT</div><button id="musicToggle">♫ Müzik: Açık</button></div>
@@ -433,7 +451,7 @@ function saveNickname(){
 function todayKey(){return new Date().toISOString().slice(0,10)}
 function dailyData(){let d=JSON.parse(localStorage.getItem('abg_daily')||'{}');if(d.date!==todayKey())d={date:todayKey(),plays:0,wins:0,usedKey:0};localStorage.setItem('abg_daily',JSON.stringify(d));return d}
 function renderFlock(){const d=birdDefs[selectedBird],lv=birdLevels[selectedBird]||1,cost=lv*5,power=d.base+(lv-1)*4;document.getElementById('birdName').textContent=d.name;document.getElementById('birdLevel').textContent=lv;document.getElementById('birdPower').textContent=power;document.getElementById('featherCount').textContent=feathers;document.getElementById('flockPower').textContent=birdDefs.reduce((n,b,i)=>n+b.base+((birdLevels[i]||1)-1)*4,0);document.getElementById('featherFill').style.width=Math.min(100,feathers/cost*100)+'%';document.getElementById('upgradeBird').textContent=lv>=10?'EN YÜKSEK SEVİYE':'GÜÇLENDİR · '+cost+' 🪶';document.getElementById('upgradeBird').disabled=lv>=10||feathers<cost;document.getElementById('birdHint').textContent=lv>=10?'Bu kuş en yüksek seviyeye ulaştı.':feathers<cost?'Geliştirmek için '+(cost-feathers)+' tüy daha gerekiyor.':'Yeterli tüyün var! Kuşunu güçlendirebilirsin.';let svg=document.getElementById('birdPortrait');svg.classList.remove('cardLevelUp');void svg.offsetWidth;svg.classList.add('cardLevelUp');document.getElementById('flockCard').dataset.tier=String(Math.min(4,1+Math.floor((lv-1)/3)));svg.querySelector('path[stroke="#772b25"]').setAttribute('fill',d.color);svg.style.filter=lv>=7?'drop-shadow(0 0 12px #ffe45c)':'drop-shadow(0 8px 5px #593c2b55)'}
-function featherBurst(){let r=document.getElementById('flockCard').getBoundingClientRect();for(let i=0;i<8;i++){let e=document.createElement('span');e.className='featherFloat';e.textContent='🪶';e.style.left=(r.left+r.width*.5+Math.random()*70-35)+'px';e.style.top=(r.top+r.height*.55)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}}
+function featherBurst(){const card=document.getElementById('flockCard'),portrait=document.getElementById('birdPortrait'),r=card.getBoundingClientRect();card.classList.remove('featherUpgrading');portrait.classList.remove('featherPortraitFlash');void card.offsetWidth;card.classList.add('featherUpgrading');portrait.classList.add('featherPortraitFlash');for(let i=0;i<22;i++){const e=document.createElement('span');e.className='featherFloat featherBurstParticle';e.textContent='🪶';e.style.left=(r.left+r.width*(.2+Math.random()*.6))+'px';e.style.top=(r.top+r.height*(.35+Math.random()*.45))+'px';e.style.setProperty('--feather-delay',(Math.random()*.32)+'s');e.style.setProperty('--feather-hue',(Math.random()*90-25)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1750)}setTimeout(()=>{card.classList.remove('featherUpgrading');portrait.classList.remove('featherPortraitFlash')},1500);}
 function renderMenu(){renderFlock();
  document.getElementById('playerName').textContent=playerName;document.getElementById('menuScore').textContent=score;document.getElementById('keyCount').textContent=keys;document.getElementById('keysHud').textContent=keys;
  document.getElementById('musicToggle').textContent='♫ Müzik: '+(musicOn?'Açık':'Kapalı');
