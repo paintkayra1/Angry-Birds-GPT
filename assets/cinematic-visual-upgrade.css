@@ -1,0 +1,63 @@
+/* Kuşların Savaşı — cinematic AB2-inspired visual pass (original artwork/UI) */
+:root{--sky:#68c9f0;--deep:#163d63;--gold:#ffd85a;--wood:#8b4e26}
+#mainMenu{
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 50% 13%,#fff8d8 0 2%,transparent 20%),
+  radial-gradient(ellipse at 15% 18%,#ffffffa8 0 2%,transparent 17%),
+  radial-gradient(ellipse at 83% 22%,#ffffffa0 0 2%,transparent 18%),
+  linear-gradient(180deg,#50bce9 0%,#8be0ed 40%,#d9efc5 70%,#73b85c 100%) !important;
+}
+#mainMenu:before{
+ content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:5%;height:39%;
+ background:
+  radial-gradient(ellipse at 15% 75%,#8bcf68 0 28%,transparent 29%),
+  radial-gradient(ellipse at 48% 85%,#65b957 0 35%,transparent 36%),
+  radial-gradient(ellipse at 86% 78%,#4f9d4d 0 32%,transparent 33%);
+ filter:drop-shadow(0 -8px 12px #387b4966);
+}
+#mainMenu:after{
+ content:"";position:absolute;z-index:-1;left:-5%;right:-5%;bottom:-13%;height:35%;
+ background:radial-gradient(ellipse at 50% 0%,#a4d77a 0 30%,#559b49 70%);
+ border-radius:50% 50% 0 0 / 30% 30% 0 0;
+ box-shadow:0 -10px 25px #fff6;
+}
+#mainMenu .menuTop{max-width:1180px}
+#mainMenu .menuLogo{font-size:clamp(25px,4.2vw,46px);letter-spacing:1.2px;color:#fff9df;
+ text-shadow:0 3px 0 #8f3428,0 6px 0 #672c27,0 10px 18px #15344e99}
+#mainMenu .menuName{background:linear-gradient(180deg,#194a6bdc,#102c4de8);border:2px solid #ffffffb8;
+ box-shadow:0 5px 0 #0d2b45,0 9px 20px #123b4e55;color:#fff4c8}
+#mainMenu .menuCard{background:linear-gradient(145deg,#fffdf0f5,#f5d99ff2);border:2px solid #fff;
+ box-shadow:0 5px 0 #a66a35,0 12px 24px #173a4b55,inset 0 2px 0 #fff;
+ backdrop-filter:blur(5px)}
+#mainMenu .menuCard h3{color:#683b1c;text-shadow:0 1px #fff}
+#mainMenu .menuCard p{color:#76512e}
+#mainMenu .menuTop button,#mainMenu .menuCard button,#mainMenu .menuAction{
+ border:2px solid #fff9;background:linear-gradient(180deg,#fff39b,#ffb52f);
+ box-shadow:0 4px 0 #a96822,0 7px 12px #75471e55,inset 0 2px #fff;
+}
+#mainMenu .levelBtn{background:linear-gradient(180deg,#fff39a,#ffb52d);border:2px solid #fff;
+ box-shadow:0 4px 0 #a96b22,inset 0 2px #fff}
+#mainMenu .levelBtn.current{outline:3px solid #fff;box-shadow:0 4px 0 #a96b22,0 0 0 6px #f7d34c88}
+#mainMenu #flockCard{background:linear-gradient(145deg,#fffdf0ed,#f4d28bed);border:2px solid #fff}
+#mainMenu .birdPortrait{width:clamp(78px,13vh,126px);height:clamp(78px,13vh,126px);
+ filter:drop-shadow(0 9px 5px #47301c66) drop-shadow(0 0 12px #fff9)}
+#mainMenu .birdInfo strong{font-size:clamp(18px,2.2vw,24px);color:#59351e}
+#mainMenu .featherBar{height:13px;border:1px solid #98764c;background:#bca27b}
+#quickActions button{border:2px solid #fff;background:linear-gradient(#fff2a0,#ffb62e);
+ box-shadow:0 4px 0 #9d6224,0 7px 12px #143a4c55;font-weight:1000}
+#mainMenu .menuSmall{color:#fff;text-shadow:0 2px 4px #173b4e}
+#hud span{background:linear-gradient(180deg,#194c70ed,#102c4fed);border:2px solid #ffffffb5;
+ box-shadow:0 4px 0 #09243c,0 6px 14px #102b4566}
+#gameHudExtras button{border:2px solid #fff;background:linear-gradient(#fff1a0,#ffb42c);
+ box-shadow:0 4px 0 #a66b25,0 7px 12px #17334e55}
+#panel>div{border:3px solid #fff;background:linear-gradient(145deg,#fffdf0,#f5d18c);
+ box-shadow:0 8px 0 #986438,0 18px 45px #10243b99}
+#panel h1{color:#9b382b;text-shadow:0 2px #fff}
+@keyframes menuCloudDrift{0%{transform:translateX(-2%)}50%{transform:translateX(2%)}100%{transform:translateX(-2%)}}
+#mainMenu:before{animation:menuCloudDrift 18s ease-in-out infinite}
+@media(max-width:650px){
+ #mainMenu .menuLogo{font-size:24px}
+ #mainMenu .birdPortrait{width:clamp(70px,12vh,100px);height:clamp(70px,12vh,100px)}
+ #mainMenu .menuCard{box-shadow:0 4px 0 #a66a35,0 8px 15px #173a4b55,inset 0 2px 0 #fff}
+}
