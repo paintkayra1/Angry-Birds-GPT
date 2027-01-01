@@ -1,5 +1,7 @@
 name: Windows EXE
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
 jobs:
   build:
@@ -9,8 +11,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Publish Windows game
-        run: dotnet publish windows/AngryBirdsGPT.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+      - name: Publish self-contained Windows game
+        run: dotnet publish windows/AngryBirdsGPT.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
       - name: Package EXE
         run: Compress-Archive -Path publish\* -DestinationPath AngryBirdsGPT-Windows-x64.zip
       - uses: actions/upload-artifact@v4
