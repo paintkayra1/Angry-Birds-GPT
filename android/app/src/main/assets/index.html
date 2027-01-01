@@ -300,7 +300,7 @@ if(ctx && typeof ctx.roundRect!=='function'){
 }
 let W=innerWidth,H=innerHeight,dpr=1,ground=0,level=1,stage=1,score=0,birds=[],blocks=[],pigs=[],particles=[],active=null,drag=false,aim={x:0,y:0},shots=0,won=false,lost=false,last=0;
 const rand=(a,b)=>a+Math.random()*(b-a);
-function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ground=H*.84;reset(false)}addEventListener('resize',resize);
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,1.25,1400/Math.max(W,H));canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ground=H*.84;reset(false)}addEventListener('resize',resize);
 function reset(newLevel=false){if(newLevel)level++;blocks=[];pigs=[];particles=[];birds=Array.from({length:5},(_,i)=>{let idx=(selectedBird+i)%birdDefs.length;return{x:W*(.15-i*.055),y:ground-70+i*12,r:19-i,c:birdDefs[idx].color,vx:0,vy:0,live:true,ready:true,flockIndex:idx,type:idx,specialUsed:false,power:birdDefs[idx].base+((birdLevels[idx]||1)-1)*4}});shots=0;won=false;lost=false;active=null;drag=false;birds[0].x=W*.15;birds[0].y=ground-112;
 const baseX=W*.66,scale=Math.min(1,(H/700));let floors=(level%3===0?3:2)+(stage===3?1:0);
 for(let row=0;row<floors;row++){let y=ground-35-row*72*scale;for(let col=0;col<2+(level%2);col++){blocks.push({x:baseX+col*57*scale,y,w:18*scale,h:68*scale,hp:1+Math.floor(level/4),type:(row+col)%3})}}
@@ -402,7 +402,7 @@ function draw(){
 }
 function burst(x,y,c){for(let i=0;i<12;i++)particles.push({x,y,vx:rand(-4,4),vy:rand(-5,1),life:1,c})}
 function fire(){if(!active)return;let b=active;b.ready=false;const lv=birdLevels[b.flockIndex]||1;const boost=1+Math.min(.65,(lv-1)*.07)+(b.flockIndex===1?.12:0);b.power=birdDefs[b.flockIndex].base+(lv-1)*4;b.vx=(W*.15-aim.x)*.17*boost;b.vy=(ground-112-aim.y)*.17*boost;b.live=true;active=null;drag=false;shots++;let dd=dailyData();dd.plays++;localStorage.setItem('abg_daily',JSON.stringify(dd))}
-function down(e){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(!active){const flying=birds.find(b=>b.live&&!b.ready&&!b.specialUsed);if(flying&&Math.hypot(x-W*.15,y-(ground-112))>85){useBirdPower();return;}active=birds.find(b=>b.live&&b.ready);if(!active)return;active.x=W*.15;active.y=ground-112;active.vx=0;active.vy=0}if(Math.hypot(x-active.x,y-active.y)<65||Math.hypot(x-W*.15,y-(ground-112))<70){drag=true;aim={x,y};canvas.setPointerCapture(e.pointerId)}}
+function down(e){const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(!active){active=birds.find(b=>b.live&&b.ready);if(!active)return;active.x=W*.15;active.y=ground-112;active.vx=0;active.vy=0}if(Math.hypot(x-active.x,y-active.y)<65||Math.hypot(x-W*.15,y-(ground-112))<70){drag=true;aim={x,y};canvas.setPointerCapture(e.pointerId)}}
 function move(e){if(drag){const r=canvas.getBoundingClientRect();aim={x:Math.max(W*.15-85,Math.min(W*.15+8,e.clientX-r.left)),y:Math.max(ground-190,Math.min(ground-65,e.clientY-r.top))};active.x=aim.x;active.y=aim.y}}
 function up(){if(drag)fire()}canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
 function update(dt){let step=Math.min(dt/16.67,2);birds.forEach(b=>{if(!b.live||(!b.vx&&!b.vy))return;b.vy+=.42*step;b.x+=b.vx*step;b.y+=b.vy*step;b.vx*=.995;if(b.y+b.r>ground){b.y=ground-b.r;b.vy*=-.25;b.vx*=.75;if(Math.abs(b.vy)<1)b.vy=0}blocks.forEach(k=>{if(Math.abs(b.x-k.x)<b.r+k.w/2&&Math.abs(b.y-k.y)<b.r+k.h/2){k.hp-=Math.max(1,Math.floor((b.power||10)/12));k.hit=true;k.vx=(k.vx||0)+b.vx*.16;k.vy=(k.vy||0)-1.4;burst(k.x,k.y,'#c28a55');b.vx*=.55;b.vy*=-.35;if(k.hp<=0)k.dead=true}});pigs.forEach(p=>{if(p.alive&&Math.hypot(b.x-p.x,b.y-p.y)<b.r+p.r){let dmg=Math.max(1,Math.floor((b.power||10)/10));if(p.boss){p.hp=(p.hp||5)-dmg;if(p.hp<=0){p.alive=false;score+=1800;feathers+=6;localStorage.setItem('abg_feathers',feathers)}}else{p.alive=false;score+=500;feathers+=1;localStorage.setItem('abg_feathers',feathers)}burst(p.x,p.y,'#82d84b');b.vx*=.65}});if(b.x>W+100||b.y>H+100)b.live=false});blocks=blocks.filter(b=>!b.dead);particles.forEach(p=>{p.x+=p.vx*step;p.y+=p.vy*step;p.vy+=.15*step;p.life-=.025*step});particles=particles.filter(p=>p.life>0);
@@ -744,9 +744,12 @@ drawBird=function(b){
  if(hatInventory.length){ctx.save();ctx.translate(b.x,b.y);ctx.fillStyle='#f6d45f';ctx.strokeStyle='#704b28';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-b.r*.55,-b.r*.82);ctx.lineTo(0,-b.r*1.48);ctx.lineTo(b.r*.55,-b.r*.82);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(0,-b.r*.82,b.r*.72,b.r*.13,0,0,Math.PI*2);ctx.fill();ctx.restore();}
 };
 const baseUpdateForPhysics=update;
+let abgPhysicsAccumulator=0;
 update=function(dt){
  baseUpdateForPhysics(dt);
- const step=Math.min(dt/16.67,2);
+ abgPhysicsAccumulator+=Math.min(dt,50);
+ if(abgPhysicsAccumulator<33)return;
+ const step=Math.min(abgPhysicsAccumulator/16.67,3);abgPhysicsAccumulator=0;
  blocks.forEach(k=>{
   const supported=k.y+k.h/2>=ground-2||blocks.some(q=>q!==k&&q.y>k.y&&Math.abs(q.x-k.x)<(q.w+k.w)/2-2&&Math.abs((q.y-q.h/2)-(k.y+k.h/2))<14);
   if(k.hit){k.hit=false;k.vy=(k.vy||0)-.35;}
@@ -827,10 +830,11 @@ const oldFireForSkill=fire;
 fire=function(){oldFireForSkill();refreshSkillButton();};
 const oldUseBirdPower=useBirdPower;
 useBirdPower=function(){const ok=oldUseBirdPower();refreshSkillButton();return ok;};
-document.getElementById('birdSkill').onclick=(e)=>{e.preventDefault();e.stopPropagation();if(arenaMode)return;const ok=useBirdPower();if(!ok&&!birds.some(v=>v.live&&!v.ready))alert('Önce bir kuşu sapanla fırlat. Kuş havadayken yetenek düğmesine bas!');};
+let birdSkillTapLock=false;
+document.getElementById('birdSkill').onclick=(e)=>{e.preventDefault();e.stopPropagation();if(birdSkillTapLock||arenaMode)return;birdSkillTapLock=true;try{const ok=useBirdPower();if(!ok&&!birds.some(v=>v.live&&!v.ready))alert('Önce kuşu sapanla fırlat; havadayken yetenek düğmesine bir kez dokun.');}finally{setTimeout(()=>{birdSkillTapLock=false;},180);}};
 document.getElementById('birdSkill').addEventListener('pointerdown',e=>e.stopPropagation());
 const oldResetForSkill=reset;reset=function(v){oldResetForSkill(v);refreshSkillButton();};
-const oldUpdateForSkill=update;update=function(dt){oldUpdateForSkill(dt);refreshSkillButton();};
+/* Skill button state changes only on fire, reset and skill use. Avoid DOM writes every animation frame. */
 
 function loop(t){update(t-last||16);last=t;draw();requestAnimationFrame(loop)}showNicknameGate();resize();requestAnimationFrame(loop);
 })();
